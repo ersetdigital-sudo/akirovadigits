@@ -315,6 +315,35 @@ create policy "admin_users_self_read" on public.admin_users for select to authen
   using (public.is_admin() or user_id = auth.uid());
 
 -- ============================================================================
+-- HAK AKSES TABEL UNTUK ROLE API
+-- Proyek Supabase yang lebih baru TIDAK otomatis memberi GRANT ke role API, jadi
+-- tanpa ini server (service key) kena "permission denied for table ...".
+-- RLS di atas tetap membatasi baris yang boleh dibaca/ditulis.
+-- ============================================================================
+grant select, insert, update, delete on all tables in schema public to service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to service_role;
+
+grant select on public.settings, public.categories, public.providers,
+  public.products, public.bank_accounts to anon, authenticated;
+grant insert, update, delete on public.settings, public.categories, public.providers,
+  public.products, public.bank_accounts to authenticated;
+grant select, insert, update, delete on public.orders to authenticated;
+grant select on public.admin_users to authenticated;
+
+-- ============================================================================
+-- STORAGE: gambar admin (kategori, provider, produk, logo bank, QRIS)
+-- Bucket publik: URL-nya bisa dipakai langsung di <img>. Tulis/hapus hanya lewat
+-- server (service role), jadi tidak ada policy insert/update/delete.
+-- Aplikasi juga membuat bucket ini otomatis saat upload pertama bila belum ada.
+-- ============================================================================
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('images', 'images', true, 2097152, array['image/png', 'image/jpeg', 'image/webp'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+-- ============================================================================
 -- SEED DATA
 -- ============================================================================
 

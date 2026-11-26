@@ -1,24 +1,24 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import {
-  CLOUDINARY_ACCEPT_ATTR,
-  CLOUDINARY_ACCEPTED_TYPES,
-  CLOUDINARY_MAX_BYTES,
-  cldUrl,
-} from '@/lib/cloudinary-url';
+import { cldUrl } from '@/lib/cloudinary-url';
 import { IconCheck, IconImage } from './icons';
 
+const ACCEPTED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+const ACCEPT_ATTR = 'image/jpeg,image/png,image/webp';
+/** Sama dengan batas bucket Supabase Storage (2MB). */
+const DEFAULT_MAX_BYTES = 2 * 1024 * 1024;
+
 interface ImageUploaderProps {
-  /** URL gambar saat ini (secure_url Cloudinary). */
+  /** URL gambar saat ini. */
   value: string;
   /** Dipanggil setelah upload sukses atau gambar dihapus. */
   onChange: (url: string) => void;
-  /** Folder tujuan di Cloudinary, mis. "fortiva/produk". */
+  /** Subfolder di bucket Supabase Storage, mis. "fortiva/produk". */
   folder?: string;
   label?: string;
   hint?: string;
-  /** Batas ukuran file dalam byte. Bawaan: CLOUDINARY_MAX_BYTES. */
+  /** Batas ukuran file dalam byte. Bawaan: 2MB. */
   maxBytes?: number;
   /** Rasio preview. */
   aspect?: 'square' | 'wide';
@@ -31,9 +31,12 @@ function humanSize(bytes: number): string {
 }
 
 /**
- * Upload gambar langsung dari browser ke Cloudinary (SIGNED).
- * Gambar TIDAK pernah melewati Vercel maupun Supabase Storage —
- * backend hanya membuat signature, file-nya langsung dari browser ke Cloudinary.
+ * Upload gambar ke Supabase Storage lewat /api/upload (khusus admin).
+ * Service key hanya dipakai di server. Gambar lama TIDAK dihapus di sini:
+ * server action menghapusnya setelah data berhasil disimpan, jadi membatalkan
+ * perubahan tidak membuat gambar yang sedang aktif hilang.
+ *
+ * `cldUrl` hanya menyentuh URL Cloudinary lama; URL Supabase ditampilkan apa adanya.
  */
 export function ImageUploader({
   value,
@@ -41,7 +44,7 @@ export function ImageUploader({
   folder = 'fortiva',
   label = 'Gambar',
   hint,
-  maxBytes = CLOUDINARY_MAX_BYTES,
+  maxBytes = DEFAULT_MAX_BYTES,
   aspect = 'wide',
 }: ImageUploaderProps) {
   const resolvedHint = hint ?? `JPG, PNG, atau WEBP · maksimal ${humanSize(maxBytes)}`;
@@ -57,24 +60,10 @@ export function ImageUploader({
   const previewSrc = localPreview ?? cldUrl(value, { w: 800, crop: 'fit' });
   const boxClass = aspect === 'square' ? 'h-40 w-40' : 'h-40 w-full max-w-sm';
 
-  /** Hapus gambar lama di Cloudinary (best-effort, tidak memblokir UI). */
-  const destroyOld = async (url: string) => {
-    if (!url || !url.includes('res.cloudinary.com')) return;
-    try {
-      await fetch('/api/cloudinary/destroy', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-      });
-    } catch {
-      // Diamkan: gambar lama gagal dihapus bukan alasan menggagalkan upload baru.
-    }
-  };
-
   const upload = async (file: File) => {
     setError(null);
 
-    if (!CLOUDINARY_ACCEPTED_TYPES.includes(file.type)) {
+    if (!ACCEPTED_TYPES.includes(file.type)) {
       setError('Format harus JPG, PNG, atau WEBP.');
       return;
     }
@@ -90,38 +79,14 @@ export function ImageUploader({
     setProgress(0);
 
     try {
-      const signResponse = await fetch('/api/cloudinary/sign', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ folder }),
-      });
-
-      if (!signResponse.ok) {
-        const payload = (await signResponse.json().catch(() => ({}))) as { error?: string };
-        throw new Error(payload.error ?? 'Gagal mengambil signature upload.');
-      }
-
-      const signed = (await signResponse.json()) as {
-        cloudName: string;
-        apiKey: string;
-        uploadPreset: string;
-        timestamp: number;
-        folder: string;
-        signature: string;
-      };
-
       const form = new FormData();
       form.append('file', file);
-      form.append('api_key', signed.apiKey);
-      form.append('timestamp', String(signed.timestamp));
-      form.append('upload_preset', signed.uploadPreset);
-      form.append('folder', signed.folder);
-      form.append('signature', signed.signature);
+      form.append('folder', folder);
 
-      const secureUrl = await new Promise<string>((resolve, reject) => {
+      const uploadedUrl = await new Promise<string>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhrRef.current = xhr;
-        xhr.open('POST', `https://api.cloudinary.com/v1_1/${signed.cloudName}/image/upload`);
+        xhr.open('POST', '/api/upload');
 
         xhr.upload.onprogress = (event) => {
           if (event.lengthComputable) {
@@ -130,30 +95,24 @@ export function ImageUploader({
         };
 
         xhr.onload = () => {
+          let result: { url?: string; error?: string } = {};
           try {
-            const result = JSON.parse(xhr.responseText) as {
-              secure_url?: string;
-              error?: { message?: string };
-            };
-            if (xhr.status >= 200 && xhr.status < 300 && result.secure_url) {
-              resolve(result.secure_url);
-            } else {
-              reject(new Error(result.error?.message ?? 'Upload ke Cloudinary gagal.'));
-            }
+            result = JSON.parse(xhr.responseText) as { url?: string; error?: string };
           } catch {
-            reject(new Error('Respons Cloudinary tidak dapat dibaca.'));
+            // Respons bukan JSON (mis. halaman error platform).
+          }
+          if (xhr.status >= 200 && xhr.status < 300 && result.url) {
+            resolve(result.url);
+          } else {
+            reject(new Error(result.error ?? `Upload ditolak (${xhr.status}).`));
           }
         };
 
-        xhr.onerror = () => reject(new Error('Koneksi ke Cloudinary terputus.'));
+        xhr.onerror = () => reject(new Error('Koneksi gagal. Periksa internet lalu coba lagi.'));
         xhr.send(form);
       });
 
-      // Gambar baru sudah aman -> baru hapus yang lama.
-      const previous = value;
-      onChange(secureUrl);
-      if (previous && previous !== secureUrl) await destroyOld(previous);
-
+      onChange(uploadedUrl);
       setLocalPreview(null);
       setProgress(100);
     } catch (err) {
@@ -167,13 +126,11 @@ export function ImageUploader({
     }
   };
 
-  const handleRemove = async () => {
+  const handleRemove = () => {
     setError(null);
-    const current = value;
     setLocalPreview(null);
     setProgress(0);
     onChange('');
-    await destroyOld(current);
   };
 
   const handleFiles = (files: FileList | null) => {
@@ -259,15 +216,13 @@ export function ImageUploader({
       <input
         ref={inputRef}
         type="file"
-        accept={CLOUDINARY_ACCEPT_ATTR}
+        accept={ACCEPT_ATTR}
         className="hidden"
         onChange={(event) => handleFiles(event.target.files)}
       />
 
       {isUploading && (
-        <p className="mt-1.5 text-[11px] font-medium text-[#245BE8]">
-          Mengunggah ke Cloudinary… {progress}%
-        </p>
+        <p className="mt-1.5 text-[11px] font-medium text-[#245BE8]">Mengunggah… {progress}%</p>
       )}
 
       {error && (
@@ -276,7 +231,7 @@ export function ImageUploader({
 
       {value && !isUploading && !error && (
         <p className="mt-1.5 flex items-center gap-1 truncate text-[11px] text-[#16803C]">
-          <IconCheck className="h-3.5 w-3.5 shrink-0" /> Tersimpan ·{' '}
+          <IconCheck className="h-3.5 w-3.5 shrink-0" /> Terpasang · klik Simpan untuk menerapkan ·{' '}
           <span className="font-mono text-[10px] text-[#6B7280]">{value}</span>
         </p>
       )}

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createAdminClient, getAdminUser } from '@/lib/supabase/server';
+import { deleteImageByUrl } from '@/lib/storage';
 import { buildPlnToken, buildSerialNumber } from '@/lib/order-codes';
 import { ORDER_STATUSES, normalizeOrderStatus, type OrderStatus } from '@/lib/order-status';
 
@@ -24,6 +25,29 @@ function revalidateAll() {
   revalidatePath('/admin/pesanan');
   revalidatePath('/admin/pengaturan');
   revalidatePath('/');
+}
+
+type Db = ReturnType<typeof createAdminClient>;
+
+/** Baca URL gambar yang tersimpan sekarang (untuk dibersihkan setelah diganti). */
+async function readImage(
+  db: Db,
+  table: string,
+  column: string,
+  matchColumn: string,
+  matchValue: string
+): Promise<string | null> {
+  const { data } = await db.from(table).select(column).eq(matchColumn, matchValue).maybeSingle();
+  const value = (data as Record<string, unknown> | null)?.[column];
+  return typeof value === 'string' ? value : null;
+}
+
+/**
+ * Hapus gambar lama SETELAH perubahan berhasil disimpan. Dipanggil hanya kalau
+ * simpan sukses, jadi membatalkan perubahan tidak membuat gambar aktif hilang.
+ */
+async function dropIfReplaced(previous: string | null, next: string | null | undefined) {
+  if (previous && previous !== (next || null)) await deleteImageByUrl(previous);
 }
 
 function fail(error: unknown): ActionResult {
@@ -75,6 +99,7 @@ export async function saveCategory(input: CategoryInput): Promise<ActionResult> 
     };
 
     const original = input.originalSlug?.trim().toLowerCase();
+    const previousImage = await readImage(supabase, 'categories', 'image_url', 'slug', original || slug);
     if (original && original !== slug) {
       const { error } = await supabase.from('categories').update(row).eq('slug', original);
       if (error) return fail(error);
@@ -82,6 +107,7 @@ export async function saveCategory(input: CategoryInput): Promise<ActionResult> 
       const { error } = await supabase.from('categories').upsert(row, { onConflict: 'slug' });
       if (error) return fail(error);
     }
+    await dropIfReplaced(previousImage, row.image_url);
 
     revalidateAll();
     return { ok: true, id: slug };
@@ -94,8 +120,11 @@ export async function deleteCategory(slug: string): Promise<ActionResult> {
   if (!(await requireAdmin())) return DENIED;
 
   try {
-    const { error } = await createAdminClient().from('categories').delete().eq('slug', slug);
+    const supabase = createAdminClient();
+    const previousImage = await readImage(supabase, 'categories', 'image_url', 'slug', slug);
+    const { error } = await supabase.from('categories').delete().eq('slug', slug);
     if (error) return fail(error);
+    await dropIfReplaced(previousImage, null);
     revalidateAll();
     return { ok: true };
   } catch (error) {
@@ -142,8 +171,10 @@ export async function saveProvider(input: ProviderInput): Promise<ActionResult> 
     };
 
     if (input.id) {
+      const previousLogo = await readImage(supabase, 'providers', 'logo_url', 'id', input.id);
       const { error } = await supabase.from('providers').update(row).eq('id', input.id);
       if (error) return fail(error);
+      await dropIfReplaced(previousLogo, row.logo_url);
       revalidateAll();
       return { ok: true, id: input.id };
     }
@@ -166,8 +197,11 @@ export async function deleteProvider(id: string): Promise<ActionResult> {
   if (!(await requireAdmin())) return DENIED;
 
   try {
-    const { error } = await createAdminClient().from('providers').delete().eq('id', id);
+    const supabase = createAdminClient();
+    const previousLogo = await readImage(supabase, 'providers', 'logo_url', 'id', id);
+    const { error } = await supabase.from('providers').delete().eq('id', id);
     if (error) return fail(error);
+    await dropIfReplaced(previousLogo, null);
     revalidateAll();
     return { ok: true };
   } catch (error) {
@@ -213,8 +247,10 @@ export async function saveProduct(input: ProductInput): Promise<ActionResult> {
     };
 
     if (input.id) {
+      const previousImage = await readImage(supabase, 'products', 'image_url', 'id', input.id);
       const { error } = await supabase.from('products').update(row).eq('id', input.id);
       if (error) return fail(error);
+      await dropIfReplaced(previousImage, row.image_url);
       revalidateAll();
       return { ok: true, id: input.id };
     }
@@ -232,8 +268,11 @@ export async function deleteProduct(id: string): Promise<ActionResult> {
   if (!(await requireAdmin())) return DENIED;
 
   try {
-    const { error } = await createAdminClient().from('products').delete().eq('id', id);
+    const supabase = createAdminClient();
+    const previousImage = await readImage(supabase, 'products', 'image_url', 'id', id);
+    const { error } = await supabase.from('products').delete().eq('id', id);
     if (error) return fail(error);
+    await dropIfReplaced(previousImage, null);
     revalidateAll();
     return { ok: true };
   } catch (error) {
@@ -445,10 +484,16 @@ export async function saveSettings(entries: Record<string, string>): Promise<Act
   if (rows.length === 0) return { ok: true };
 
   try {
-    const { error } = await createAdminClient()
-      .from('settings')
-      .upsert(rows, { onConflict: 'key' });
+    const supabase = createAdminClient();
+    const previousQris =
+      'qris_image_url' in entries
+        ? await readImage(supabase, 'settings', 'value', 'key', 'qris_image_url')
+        : null;
+
+    const { error } = await supabase.from('settings').upsert(rows, { onConflict: 'key' });
     if (error) return fail(error);
+
+    if ('qris_image_url' in entries) await dropIfReplaced(previousQris, entries.qris_image_url);
     revalidateAll();
     return { ok: true };
   } catch (error) {
@@ -488,8 +533,10 @@ export async function saveBankAccount(input: BankAccountInput): Promise<ActionRe
     };
 
     if (input.id) {
+      const previousLogo = await readImage(supabase, 'bank_accounts', 'logo_url', 'id', input.id);
       const { error } = await supabase.from('bank_accounts').update(row).eq('id', input.id);
       if (error) return fail(error);
+      await dropIfReplaced(previousLogo, row.logo_url);
       revalidateAll();
       return { ok: true, id: input.id };
     }
@@ -511,8 +558,11 @@ export async function deleteBankAccount(id: string): Promise<ActionResult> {
   if (!(await requireAdmin())) return DENIED;
 
   try {
-    const { error } = await createAdminClient().from('bank_accounts').delete().eq('id', id);
+    const supabase = createAdminClient();
+    const previousLogo = await readImage(supabase, 'bank_accounts', 'logo_url', 'id', id);
+    const { error } = await supabase.from('bank_accounts').delete().eq('id', id);
     if (error) return fail(error);
+    await dropIfReplaced(previousLogo, null);
     revalidateAll();
     return { ok: true };
   } catch (error) {

@@ -1,6 +1,7 @@
 /**
- * Helper Cloudinary yang AMAN dipakai di client.
- * Jangan tambahkan `node:crypto` atau rahasia apa pun di file ini.
+ * Helper tampilan untuk URL Cloudinary LAMA (gambar yang sudah tersimpan sebelum
+ * pindah ke Supabase Storage). URL lain dikembalikan apa adanya. Upload baru tidak
+ * lagi memakai Cloudinary. Jangan tambahkan rahasia apa pun di file ini.
  */
 
 export const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? '';
