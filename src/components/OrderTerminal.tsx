@@ -167,7 +167,7 @@ export const OrderTerminal: React.FC<OrderTerminalProps> = ({
               >
                 {currentCategoryConfig.inputLabel}
               </label>
-              <span className="inline-flex items-center text-xs font-bold text-brand-blue bg-blue-50 px-2.5 py-0.5 rounded-full">
+              <span className="inline-flex items-center text-xs font-bold text-brand-blue bg-rose-50 px-2.5 py-0.5 rounded-full">
                 <span>Terdeteksi: {provider?.name || 'Telkomsel'}</span>
               </span>
             </div>
@@ -331,7 +331,7 @@ export const OrderTerminal: React.FC<OrderTerminalProps> = ({
             {/* Security Note */}
             <div className="mt-4 flex items-center justify-center gap-1.5 text-xs text-stone-500">
               <Icon name="verified_user" className="w-[15px] h-[15px] text-emerald-600 shrink-0" />
-              <span>Enkripsi 256-Bit SSL • Verifikasi oleh Admin</span>
+              <span>Koneksi HTTPS • Verifikasi oleh Admin</span>
             </div>
           </div>
 
@@ -349,7 +349,7 @@ export const OrderTerminal: React.FC<OrderTerminalProps> = ({
               </div>
             </div>
             <a
-              href={whatsappUrl(catalog.settings, 'Halo Fortiva, saya butuh bantuan transaksi')}
+              href={whatsappUrl(catalog.settings, 'Halo Akirova, saya butuh bantuan transaksi')}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-bold text-brand-blue hover:underline whitespace-nowrap"

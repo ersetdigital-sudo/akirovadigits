@@ -6,10 +6,21 @@
  * masuk (lihat `verifyPayment` -> `processOrder` di admin actions).
  */
 
-/** Nomor invoice: INV-<tahun>-<5 digit>. */
+import { randomInt } from 'node:crypto';
+
+/** Huruf/angka tanpa karakter yang mudah tertukar (0/O, 1/I). */
+const INVOICE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+/**
+ * Nomor invoice: INV-<tahun>-<8 karakter acak kriptografis>.
+ * Halaman status pembayaran membuka serial/token hanya dari nomor invoice,
+ * jadi nomornya tidak boleh bisa ditebak atau diurutkan.
+ */
 export function buildInvoiceNumber(): string {
   const year = new Date().getFullYear();
-  return `INV-${year}-${Math.floor(10000 + Math.random() * 90000)}`;
+  let code = '';
+  for (let i = 0; i < 8; i += 1) code += INVOICE_ALPHABET[randomInt(INVOICE_ALPHABET.length)];
+  return `INV-${year}-${code}`;
 }
 
 /** Serial number: YYYYMMDDHHmm + 6 digit acak. */

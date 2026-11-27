@@ -52,7 +52,7 @@ export const StepsGuide: React.FC = () => {
               <span className="text-2xl font-black text-brand-blue num-tabular">
                 02
               </span>
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 text-brand-blue flex items-center justify-center">
                 <Icon name="pin" className="w-5 h-5" />
               </div>
             </div>

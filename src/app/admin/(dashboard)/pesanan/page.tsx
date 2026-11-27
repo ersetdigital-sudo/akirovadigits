@@ -17,7 +17,7 @@ export default async function AdminOrdersPage() {
 
   return (
     <>
-      <PageHeader title="Pesanan" description="Kelola dan proses seluruh transaksi Fortiva" />
+      <PageHeader title="Pesanan" description="Kelola dan proses seluruh transaksi Akirova" />
       <OrdersClient initialOrders={orders} />
     </>
   );

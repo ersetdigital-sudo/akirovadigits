@@ -5,8 +5,8 @@ import { CekPesananPage } from '../../../views/CekPesananPage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Cek Pesanan | Fortiva Shop',
-  description: 'Cek status transaksi Fortiva Shop menggunakan nomor invoice.',
+  title: 'Cek Pesanan | Akirovadigits',
+  description: 'Cek status transaksi Akirovadigits menggunakan nomor invoice.',
 };
 
 export default function Page() {

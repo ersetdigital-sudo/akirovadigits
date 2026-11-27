@@ -5,9 +5,9 @@ import { BantuanPage } from '../../../views/BantuanPage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Pusat Bantuan & FAQ | Fortiva Shop',
+  title: 'Pusat Bantuan & FAQ | Akirovadigits',
   description:
-    'Temukan jawaban seputar pembelian produk digital dan pembayaran QRIS, atau hubungi tim Fortiva Shop melalui WhatsApp untuk pertanyaan transaksi.',
+    'Temukan jawaban seputar pembelian produk digital dan pembayaran QRIS, atau hubungi tim Akirovadigits melalui WhatsApp untuk pertanyaan transaksi.',
 };
 
 export default function Page() {

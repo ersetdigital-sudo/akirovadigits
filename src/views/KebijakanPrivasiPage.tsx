@@ -22,7 +22,7 @@ export const KebijakanPrivasiPage: React.FC = () => {
           Kebijakan Privasi
         </h1>
         <p className="text-sm text-stone-500 mt-2">
-          Komitmen Fortiva Shop dalam melindungi keamanan dan kerahasiaan data transaksi Anda
+          Komitmen Akirovadigits dalam melindungi keamanan dan kerahasiaan data transaksi Anda
         </p>
       </div>
 
@@ -31,7 +31,7 @@ export const KebijakanPrivasiPage: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-brand-navy">1. Perlindungan Privasi Pelanggan</h2>
           <p>
-            Privasi Anda merupakan prioritas mutlak kami. Fortiva Shop menerapkan prinsip minimalisasi data, di mana kami hanya memproses informasi yang benar-benar esensial untuk memfasilitasi pengisian saldo, token, dan penerbitan faktur transaksi.
+            Privasi Anda merupakan prioritas mutlak kami. Akirovadigits menerapkan prinsip minimalisasi data, di mana kami hanya memproses informasi yang benar-benar esensial untuk memfasilitasi pengisian saldo, token, dan penerbitan faktur transaksi.
           </p>
         </section>
 
@@ -45,7 +45,7 @@ export const KebijakanPrivasiPage: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-brand-navy">3. Mekanisme Verifikasi Halaman Cek Pesanan</h2>
           <p>
-            Pada halaman Cek Pesanan, sistem Fortiva Shop mewajibkan pencocokan ganda antara Nomor Invoice dengan Nomor Handphone/Meter tujuan transaksi. Hal ini memastikan bahwa data faktur hanya dapat ditampilkan kepada pengguna yang mengetahui informasi spesifik transaksi tersebut.
+            Pada halaman Cek Pesanan, sistem Akirovadigits mewajibkan pencocokan ganda antara Nomor Invoice dengan Nomor Handphone/Meter tujuan transaksi. Hal ini memastikan bahwa data faktur hanya dapat ditampilkan kepada pengguna yang mengetahui informasi spesifik transaksi tersebut.
           </p>
         </section>
 

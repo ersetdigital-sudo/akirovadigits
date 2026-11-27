@@ -14,7 +14,7 @@ interface ImageUploaderProps {
   value: string;
   /** Dipanggil setelah upload sukses atau gambar dihapus. */
   onChange: (url: string) => void;
-  /** Subfolder di bucket Supabase Storage, mis. "fortiva/produk". */
+  /** Subfolder di bucket Supabase Storage, mis. "akirova/produk". */
   folder?: string;
   label?: string;
   hint?: string;
@@ -41,7 +41,7 @@ function humanSize(bytes: number): string {
 export function ImageUploader({
   value,
   onChange,
-  folder = 'fortiva',
+  folder = 'akirova',
   label = 'Gambar',
   hint,
   maxBytes = DEFAULT_MAX_BYTES,
@@ -141,7 +141,7 @@ export function ImageUploader({
   return (
     <div className="w-full">
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label className="text-[13px] font-semibold text-[#111827]">{label}</label>
+        <label className="text-[13px] font-semibold text-[#0C0F0A]">{label}</label>
         <span className="text-[11px] text-[#6B7280]">{resolvedHint}</span>
       </div>
 
@@ -157,7 +157,7 @@ export function ImageUploader({
           handleFiles(event.dataTransfer.files);
         }}
         className={`${boxClass} relative overflow-hidden rounded-2xl border-2 border-dashed transition-colors ${
-          isDragging ? 'border-[#F2352B] bg-[#F2352B]/5' : 'border-[#E5E3DC] bg-white'
+          isDragging ? 'border-[#FF206E] bg-[#FF206E]/5' : 'border-[#E3E6D8] bg-white'
         }`}
       >
         {previewSrc ? (
@@ -174,7 +174,7 @@ export function ImageUploader({
                 type="button"
                 onClick={() => inputRef.current?.click()}
                 disabled={isUploading}
-                className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#111827] transition hover:bg-white disabled:opacity-60"
+                className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#0C0F0A] transition hover:bg-white disabled:opacity-60"
               >
                 Ganti
               </button>
@@ -182,7 +182,7 @@ export function ImageUploader({
                 type="button"
                 onClick={handleRemove}
                 disabled={isUploading}
-                className="rounded-full bg-[#F2352B] px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-[#DC2626] disabled:opacity-60"
+                className="rounded-full bg-[#FF206E] px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-[#DC2626] disabled:opacity-60"
               >
                 Hapus
               </button>
@@ -196,7 +196,7 @@ export function ImageUploader({
             className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-4 text-center"
           >
             <IconImage className="h-7 w-7 text-[#6B7280]" />
-            <span className="text-[13px] font-semibold text-[#111827]">
+            <span className="text-[13px] font-semibold text-[#0C0F0A]">
               {isUploading ? 'Mengunggah…' : 'Pilih atau tarik gambar ke sini'}
             </span>
             <span className="text-[11px] text-[#6B7280]">Maksimal {humanSize(maxBytes)}</span>
@@ -206,7 +206,7 @@ export function ImageUploader({
         {isUploading && (
           <div className="absolute inset-x-0 top-0 h-1 bg-black/10">
             <div
-              className="h-full bg-[#245BE8] transition-[width] duration-200"
+              className="h-full bg-[#E0115E] transition-[width] duration-200"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -222,11 +222,11 @@ export function ImageUploader({
       />
 
       {isUploading && (
-        <p className="mt-1.5 text-[11px] font-medium text-[#245BE8]">Mengunggah… {progress}%</p>
+        <p className="mt-1.5 text-[11px] font-medium text-[#E0115E]">Mengunggah… {progress}%</p>
       )}
 
       {error && (
-        <p className="mt-1.5 text-[11px] font-medium text-[#F2352B]">{error}</p>
+        <p className="mt-1.5 text-[11px] font-medium text-[#FF206E]">{error}</p>
       )}
 
       {value && !isUploading && !error && (

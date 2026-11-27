@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/server';
 import { maskDestination, type VerificationResponse } from '@/services/orderService';
 import { DEFAULT_WHATSAPP_CS } from '@/lib/catalog-types';
+import { NOMINALS_BY_CATEGORY } from '@/data/products';
 import { buildInvoiceNumber } from '@/lib/order-codes';
 import { canRevealProduct, normalizeOrderStatus, type OrderStatus } from '@/lib/order-status';
 
@@ -35,18 +36,88 @@ export interface PlaceOrderResult {
   error?: string;
 }
 
-export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResult> {
-  if (!input.destination?.trim()) {
-    return { ok: false, error: 'Nomor tujuan belum diisi.' };
-  }
+/** Batas pesanan yang masih menunggu verifikasi untuk satu nomor tujuan. */
+const MAX_PENDING_PER_DESTINATION = 5;
 
-  const price = Number(input.totalPrice);
-  if (!Number.isFinite(price) || price < 0) {
-    return { ok: false, error: 'Total pembayaran tidak valid.' };
+export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResult> {
+  // Nomor HP / meter PLN / ID tagihan: huruf, angka, strip, garis miring, spasi (4–30 karakter).
+  const destination = String(input.destination ?? '').trim();
+  if (!/^[0-9A-Za-z][0-9A-Za-z\-/ ]{3,29}$/.test(destination)) {
+    return { ok: false, error: 'Nomor tujuan tidak valid.' };
   }
 
   try {
     const supabase = createAdminClient();
+
+    // Harga, nama kategori, provider, dan nominal DIHITUNG ULANG dari database.
+    // Nilai dari browser (totalPrice, adminFee, nama) tidak dipercaya sama sekali.
+    const categorySlug = String(input.categorySlug ?? '');
+    const nominalLabel = String(input.nominalLabel ?? '');
+    const providerName = String(input.providerName ?? '');
+
+    const [categoryRes, providerRes, productRes, productCountRes] = await Promise.all([
+      supabase.from('categories').select('slug, name').eq('slug', categorySlug).eq('is_active', true).maybeSingle(),
+      supabase
+        .from('providers')
+        .select('name, code')
+        .eq('category_slug', categorySlug)
+        .eq('name', providerName)
+        .eq('is_active', true)
+        .maybeSingle(),
+      supabase
+        .from('products')
+        .select('label, price, provider_code')
+        .eq('category_slug', categorySlug)
+        .eq('label', nominalLabel)
+        .eq('is_active', true),
+      supabase
+        .from('products')
+        .select('id', { count: 'exact', head: true })
+        .eq('category_slug', categorySlug)
+        .eq('is_active', true),
+    ]);
+
+    const category = categoryRes.data;
+    if (!category) return { ok: false, error: 'Kategori tidak ditemukan.' };
+
+    // Kategori tanpa provider (mis. satu produk untuk semua) tetap boleh jika produknya cocok.
+    const provider = providerRes.data;
+    const candidates = (productRes.data ?? []) as { label: string; price: number | string; provider_code: string | null }[];
+
+    // Sama seperti etalase: kategori yang belum punya produk di database memakai daftar statis.
+    if (candidates.length === 0 && (productCountRes.count ?? 0) === 0) {
+      const staticItem = (NOMINALS_BY_CATEGORY as Record<string, { label: string; price: number }[]>)[categorySlug]?.find(
+        (item) => item.label === nominalLabel
+      );
+      if (staticItem) candidates.push({ label: staticItem.label, price: staticItem.price, provider_code: null });
+    }
+    const product =
+      candidates.find((row) => provider && row.provider_code === provider.code) ??
+      candidates.find((row) => !row.provider_code) ??
+      (candidates.length === 1 ? candidates[0] : undefined);
+
+    if (!product) {
+      return { ok: false, error: 'Produk tidak ditemukan atau sudah tidak tersedia. Muat ulang halaman lalu coba lagi.' };
+    }
+
+    const price = Number(product.price);
+    if (!Number.isFinite(price) || price <= 0) {
+      return { ok: false, error: 'Harga produk belum diatur. Hubungi admin.' };
+    }
+
+    // Cegah spam: satu nomor tujuan tidak boleh menumpuk banyak pesanan yang belum diverifikasi.
+    const { count: pendingCount } = await supabase
+      .from('orders')
+      .select('id', { count: 'exact', head: true })
+      .eq('destination', destination)
+      .in('status', ['PENDING_PAYMENT', 'WAITING_VERIFICATION']);
+
+    if ((pendingCount ?? 0) >= MAX_PENDING_PER_DESTINATION) {
+      return {
+        ok: false,
+        error: 'Masih ada beberapa pesanan untuk nomor ini yang belum diverifikasi. Tunggu sampai diproses atau hubungi CS.',
+      };
+    }
 
     // Nomor invoice harus unik — coba beberapa kali kalau bentrok.
     for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -54,13 +125,13 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
       const { error } = await supabase.from('orders').insert({
         invoice_number: invoiceNumber,
-        category_slug: input.categorySlug,
-        category_name: input.categoryName,
-        provider_name: input.providerName,
-        nominal_label: input.nominalLabel,
-        destination: input.destination.trim(),
+        category_slug: category.slug,
+        category_name: category.name,
+        provider_name: provider?.name ?? providerName,
+        nominal_label: product.label,
+        destination,
         total_price: price,
-        admin_fee: Number(input.adminFee) || 0,
+        admin_fee: 0,
         status: 'WAITING_VERIFICATION',
         // Serial & token sengaja kosong: belum ada verifikasi pembayaran.
         serial_number: null,
@@ -90,6 +161,9 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
   }
 }
 
+/** Format invoice yang sah (juga menolak karakter wildcard). */
+const INVOICE_PATTERN = /^INV-\d{4}-[A-Z0-9]{5,12}$/;
+
 const NOT_FOUND_MESSAGE =
   'Pesanan tidak ditemukan atau data verifikasi tidak cocok. Pastikan nomor invoice dan nomor tujuan sudah sesuai.';
 
@@ -102,6 +176,9 @@ export async function lookupOrder(
 
   if (!invoice) {
     return { success: false, error: 'Nomor invoice wajib diisi.' };
+  }
+  if (!INVOICE_PATTERN.test(invoice)) {
+    return { success: false, error: NOT_FOUND_MESSAGE };
   }
 
   if (!destination || destination.length < 4) {
@@ -119,7 +196,7 @@ export async function lookupOrder(
       .select(
         'invoice_number, category_name, provider_name, nominal_label, destination, total_price, status, serial_number, token_pln, customer_note, payment_method, created_at'
       )
-      .ilike('invoice_number', invoice)
+      .eq('invoice_number', invoice)
       .maybeSingle();
 
     if (error || !data) {
@@ -140,7 +217,7 @@ export async function lookupOrder(
     const status = normalizeOrderStatus(data.status);
     const whatsappNumber = await resolveWhatsappNumber(supabase);
     const supportMessage = encodeURIComponent(
-      `Halo CS Fortiva Shop, saya ingin menanyakan status pesanan saya dengan nomor invoice ${data.invoice_number}.`
+      `Halo CS Akirovadigits, saya ingin menanyakan status pesanan saya dengan nomor invoice ${data.invoice_number}.`
     );
 
     // Serial / token disembunyikan selama pembayaran belum terverifikasi.
@@ -191,7 +268,7 @@ export interface PaymentStatusSummary {
  */
 export async function getPaymentStatus(invoiceNumber: string): Promise<PaymentStatusSummary> {
   const invoice = invoiceNumber.trim().toUpperCase();
-  if (!invoice) return { found: false };
+  if (!invoice || !INVOICE_PATTERN.test(invoice)) return { found: false };
 
   try {
     const supabase = createAdminClient();
@@ -201,7 +278,7 @@ export async function getPaymentStatus(invoiceNumber: string): Promise<PaymentSt
       .select(
         'invoice_number, category_name, provider_name, nominal_label, total_price, payment_method, status, serial_number, token_pln, created_at'
       )
-      .ilike('invoice_number', invoice)
+      .eq('invoice_number', invoice)
       .maybeSingle();
 
     if (error || !data) return { found: false };
@@ -210,7 +287,7 @@ export async function getPaymentStatus(invoiceNumber: string): Promise<PaymentSt
     const revealProduct = canRevealProduct(status);
     const whatsappNumber = await resolveWhatsappNumber(supabase);
     const supportMessage = encodeURIComponent(
-      `Halo CS Fortiva Shop, saya ingin menanyakan status pembayaran invoice ${data.invoice_number}.`
+      `Halo CS Akirovadigits, saya ingin menanyakan status pembayaran invoice ${data.invoice_number}.`
     );
 
     return {

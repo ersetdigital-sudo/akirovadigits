@@ -49,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* 1. COMPACT UTILITY BAR */}
-      <div className="bg-[#111827] text-stone-300 text-[12px] border-b border-stone-800">
+      <div className="bg-[#0C0F0A] text-stone-300 text-[12px] border-b border-stone-800">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
           {/* Left: Status Indicator & Service Hours */}
           <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
             </span>
             <span className="font-semibold text-white tracking-tight">
-              Layanan Digital Fortiva
+              Layanan Digital Akirova
             </span>
             <span className="text-stone-500 hidden sm:inline" aria-hidden="true">
               ·
@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
               <Link
                 href="/"
                 className="flex items-center py-1 transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red rounded-lg"
-                aria-label="Fortiva Shop Beranda"
+                aria-label="Akirovadigits Beranda"
               >
                 <span className="flex md:hidden">
                   <Logo height={32} />
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onOpenSearch();
                   }
                 }}
-                className="relative w-full h-[46px] flex items-center bg-stone-50 hover:bg-white text-stone-500 rounded-[14px] border border-stone-200/90 hover:border-stone-300 focus-within:border-[#111827] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#111827]/10 transition-all cursor-pointer shadow-2xs group"
+                className="relative w-full h-[46px] flex items-center bg-stone-50 hover:bg-white text-stone-500 rounded-[14px] border border-stone-200/90 hover:border-stone-300 focus-within:border-[#0C0F0A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0C0F0A]/10 transition-all cursor-pointer shadow-2xs group"
               >
                 <span className="absolute left-3.5 text-stone-400 group-hover:text-stone-600 transition-colors pointer-events-none">
                   <Icon name="search" className="w-5 h-5" />
@@ -150,13 +150,13 @@ export const Header: React.FC<HeaderProps> = ({
                   href="/"
                   className={`text-sm tracking-tight transition-colors cursor-pointer relative py-2 ${
                     isHome
-                      ? 'text-[#F2352B] font-bold'
+                      ? 'text-[#FF206E] font-bold'
                       : 'text-stone-700 hover:text-brand-navy font-semibold'
                   }`}
                 >
                   Beranda
                   {isHome && (
-                    <span className="absolute -bottom-[20px] inset-x-0 h-[2.5px] bg-[#F2352B] rounded-full" />
+                    <span className="absolute -bottom-[20px] inset-x-0 h-[2.5px] bg-[#FF206E] rounded-full" />
                   )}
                 </Link>
 
@@ -180,13 +180,13 @@ export const Header: React.FC<HeaderProps> = ({
                   href="/cek-pesanan"
                   className={`text-sm tracking-tight transition-colors cursor-pointer relative py-2 ${
                     isCekPesanan
-                      ? 'text-[#F2352B] font-bold'
+                      ? 'text-[#FF206E] font-bold'
                       : 'text-stone-700 hover:text-brand-navy font-semibold'
                   }`}
                 >
                   Cek Pesanan
                   {isCekPesanan && (
-                    <span className="absolute -bottom-[20px] inset-x-0 h-[2.5px] bg-[#F2352B] rounded-full" />
+                    <span className="absolute -bottom-[20px] inset-x-0 h-[2.5px] bg-[#FF206E] rounded-full" />
                   )}
                 </Link>
               </nav>
@@ -196,7 +196,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Distinctive, Accessible WhatsApp CS Support Button */}
               <a
-                href={whatsappUrl(settings, 'Halo CS Fortiva Shop, saya butuh bantuan transaksi')}
+                href={whatsappUrl(settings, 'Halo CS Akirovadigits, saya butuh bantuan transaksi')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 h-11 px-4 rounded-[12px] bg-[#16803C] hover:bg-[#137134] text-white font-bold text-xs tracking-tight shadow-xs hover:shadow transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16803C] focus-visible:ring-offset-2"
@@ -216,7 +216,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Mobile Header Actions (Visible on small screens only) */}
             <div className="flex md:hidden items-center gap-2.5">
               <a
-                href={whatsappUrl(settings, 'Halo CS Fortiva Shop')}
+                href={whatsappUrl(settings, 'Halo CS Akirovadigits')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg bg-[#16803C] hover:bg-[#137134] text-white font-bold text-xs shadow-xs"

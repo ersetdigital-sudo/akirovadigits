@@ -68,11 +68,11 @@ export function AdminShell({ email, fullName, children }: AdminShellProps) {
   }, [open]);
 
   return (
-    <div className="flex min-h-screen bg-[#F7F6F2] text-[#111827]">
+    <div className="flex min-h-screen bg-[#F6F7F0] text-[#0C0F0A]">
       <AdminSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[#E5E3DC] bg-[#F7F6F2]/90 px-4 pb-3 pt-[max(env(safe-area-inset-top),0.75rem)] backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[#E3E6D8] bg-[#F6F7F0]/90 px-4 pb-3 pt-[max(env(safe-area-inset-top),0.75rem)] backdrop-blur sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             {/* Hamburger (mobile & tablet) — ada di header, bukan floating */}
             <button
@@ -82,24 +82,24 @@ export function AdminShell({ email, fullName, children }: AdminShellProps) {
               aria-label="Buka menu navigasi"
               aria-expanded={open}
               aria-controls="admin-mobile-nav"
-              className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E3DC] bg-white text-[#111827] transition hover:border-[#F2352B]/40 hover:text-[#F2352B] lg:hidden"
+              className="-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E3E6D8] bg-white text-[#0C0F0A] transition hover:border-[#FF206E]/40 hover:text-[#FF206E] lg:hidden"
             >
               <IconMenu className="h-5 w-5" />
             </button>
 
-            {/* Brand mobile: [☰] Fortiva */}
+            {/* Brand mobile: [☰] Akirova */}
             <div className="flex min-w-0 items-center gap-2 lg:hidden">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2352B] text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FF206E] text-white">
                 <IconBolt className="h-4 w-4" />
               </span>
-              <span className="truncate text-[15px] font-extrabold tracking-[-0.01em] text-[#111827]">
-                Fortiva
+              <span className="truncate text-[15px] font-extrabold tracking-[-0.01em] text-[#0C0F0A]">
+                Akirova
               </span>
             </div>
 
             {/* Judul desktop */}
             <div className="hidden min-w-0 lg:block">
-              <p className="truncate text-[13px] font-bold text-[#111827]">Panel Admin Fortiva</p>
+              <p className="truncate text-[13px] font-bold text-[#0C0F0A]">Panel Admin Akirova</p>
               <p className="truncate text-[11px] text-[#6B7280]">
                 Kelola katalog, pesanan, dan pengaturan toko
               </p>

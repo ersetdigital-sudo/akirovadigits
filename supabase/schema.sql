@@ -1,5 +1,5 @@
 -- ============================================================================
--- Fortiva Shop — Skema Database (Supabase / PostgreSQL)
+-- Akirovadigits — Skema Database (Supabase / PostgreSQL)
 -- Jalankan sekali di project: eammwzuhoezhmwhlmdqy
 -- ============================================================================
 
@@ -92,7 +92,7 @@ create table if not exists public.providers (
   name          text not null,
   code          text not null,
   short_name    text not null default '',
-  bg_color      text not null default '#111827',
+  bg_color      text not null default '#0C0F0A',
   text_color    text not null default '#FFFFFF',
   logo_url      text,
   sort_order    int  not null default 0,
@@ -348,17 +348,17 @@ on conflict (id) do update
 -- ============================================================================
 
 insert into public.settings (key, value, label, group_name, sort_order) values
-  ('site_name',            'Fortiva Shop',                                   'Nama Situs',            'umum', 1),
+  ('site_name',            'Akirovadigits',                                   'Nama Situs',            'umum', 1),
   ('whatsapp_cs',          '6281234567890',                                  'Nomor WhatsApp CS',     'kontak', 1),
   ('whatsapp_label',       'CS WhatsApp · 08.00–22.00 WIB',                  'Label Jam CS',          'kontak', 2),
   ('qris_image_url',       '',                                               'Gambar QRIS',           'pembayaran', 1),
-  ('qris_merchant',        'Fortiva Shop',                                   'Nama Merchant QRIS',    'pembayaran', 2),
+  ('qris_merchant',        'Akirovadigits',                                   'Nama Merchant QRIS',    'pembayaran', 2),
   ('payment_instructions', 'Scan QRIS dengan aplikasi bank atau e-wallet apa pun. Setelah membayar, tekan tombol konfirmasi agar laporan pembayaran kamu diperiksa tim kami.', 'Instruksi Pembayaran', 'pembayaran', 3),
-  ('announcement',         'GATEWAY PPOB AKTIF 24 JAM',                      'Teks Badge Hero',       'umum', 2),
+  ('announcement',         'PULSA, DATA, PLN & E-WALLET DALAM SATU TEMPAT',                      'Teks Badge Hero',       'umum', 2),
   ('hero_title',           'Urus Tagihan & Isi Saldo,',                      'Judul Hero Baris 1',    'umum', 3),
   ('hero_title_accent',    'Tanpa Ribet.',                                   'Judul Hero Baris 2',    'umum', 4),
   ('hero_subtitle',        'Dari pulsa dan paket data hingga token listrik PLN dan tagihan rutin — semua dalam satu tempat, dibayar praktis pakai QRIS.', 'Subjudul Hero', 'umum', 5),
-  ('support_email',        'cs@fortivashop.id',                              'Email Dukungan',        'kontak', 3)
+  ('support_email',        'cs@akirovadigits.com',                              'Email Dukungan',        'kontak', 3)
 on conflict (key) do nothing;
 
 insert into public.categories (slug, name, label, input_label, input_placeholder, helper_text, icon, sort_order) values
@@ -407,12 +407,8 @@ insert into public.products (category_slug, provider_code, label, description, p
   ('ewallet', null, '20.000',  'Masuk penuh tanpa potongan', 20500,  null, 1),
   ('ewallet', null, '50.000',  'Masuk penuh tanpa potongan', 50500,  'POPULER', 2),
   ('ewallet', null, '500.000', 'Masuk penuh tanpa potongan', 500500, 'HEMAT', 6),
-  ('tagihan', null, 'Cek & Bayar Tagihan', 'Sistem cek inquiry realtime', 75000, 'POPULER', 1),
+  ('tagihan', null, 'Cek & Bayar Tagihan', 'Tagihan dicek dan diproses admin', 75000, 'POPULER', 1),
   ('tagihan', null, 'Tagihan 1 Bulan',     'Periode berjalan saat ini',   125000, null, 2)
 on conflict do nothing;
 
-insert into public.bank_accounts (bank_name, account_number, account_name, sort_order) values
-  ('BCA',     '1234567890', 'PT Fortiva Digital Nusantara', 1),
-  ('Mandiri', '0987654321', 'PT Fortiva Digital Nusantara', 2),
-  ('BRI',     '1122334455', 'PT Fortiva Digital Nusantara', 3)
-on conflict do nothing;
+-- Rekening bank diisi admin lewat Pengaturan (tidak ada data contoh).

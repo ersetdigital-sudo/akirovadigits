@@ -22,7 +22,7 @@ export const SyaratKetentuanPage: React.FC = () => {
           Syarat &amp; Ketentuan Layanan
         </h1>
         <p className="text-sm text-stone-500 mt-2">
-          Terakhir diperbarui: 1 Oktober 2026 · Berlaku untuk seluruh pengguna platform Fortiva Shop
+          Terakhir diperbarui: 1 Oktober 2026 · Berlaku untuk seluruh pengguna platform Akirovadigits
         </p>
       </div>
 
@@ -31,14 +31,14 @@ export const SyaratKetentuanPage: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-brand-navy">1. Ketentuan Umum</h2>
           <p>
-            Selamat datang di <strong>Fortiva Shop</strong>. Dengan mengakses dan menggunakan platform digital kami untuk melakukan pembelian pulsa, paket data, token listrik PLN, pembayaran tagihan, atau pengisian saldo e-wallet, Anda menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan yang tercantum pada halaman ini.
+            Selamat datang di <strong>Akirovadigits</strong>. Dengan mengakses dan menggunakan platform digital kami untuk melakukan pembelian pulsa, paket data, token listrik PLN, pembayaran tagihan, atau pengisian saldo e-wallet, Anda menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan yang tercantum pada halaman ini.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-brand-navy">2. Transaksi dan Tanggung Jawab Data Tujuan</h2>
           <p>
-            Pengguna bertanggung jawab penuh atas kebenaran dan keakuratan nomor handphone, nomor meter PLN, ID pelanggan, atau nomor kontrak tagihan yang dimasukkan ke dalam sistem Fortiva Shop.
+            Pengguna bertanggung jawab penuh atas kebenaran dan keakuratan nomor handphone, nomor meter PLN, ID pelanggan, atau nomor kontrak tagihan yang dimasukkan ke dalam sistem Akirovadigits.
           </p>
           <p>
             Kesalahan penulisan nomor tujuan yang mengakibatkan produk terkirim ke pihak yang salah tidak dapat dibatalkan atau ditarik kembali oleh sistem biller.
@@ -48,7 +48,7 @@ export const SyaratKetentuanPage: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-brand-navy">3. Pembayaran Melalui QRIS</h2>
           <p>
-            Pembayaran dilakukan menggunakan kode QRIS Dinamis standar nasional. Setiap kode QR yang diterbitkan memiliki batas waktu pembayaran (time-out) tertentu. Pengguna wajib menyelesaikan pembayaran sebelum masa berlaku kode QR berakhir agar faktur transaksi dapat diverifikasi secara otomatis oleh sistem gateway perbankan.
+            Pembayaran dilakukan menggunakan kode QRIS standar nasional. Setelah membayar, pelanggan menekan tombol konfirmasi pembayaran, lalu tim kami memeriksa dana yang masuk secara manual sebelum pesanan diproses. Serial number atau token baru diterbitkan setelah pembayaran terverifikasi.
           </p>
         </section>
 
@@ -62,7 +62,7 @@ export const SyaratKetentuanPage: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-brand-navy">5. Kontak Bantuan</h2>
           <p>
-            Untuk pertanyaan atau permohonan klarifikasi terkait transaksi Anda, silakan hubungi tim Customer Service resmi Fortiva Shop melalui WhatsApp pada jam operasional 08.00 – 22.00 WIB.
+            Untuk pertanyaan atau permohonan klarifikasi terkait transaksi Anda, silakan hubungi tim Customer Service resmi Akirovadigits melalui WhatsApp pada jam operasional 08.00 – 22.00 WIB.
           </p>
         </section>
 

@@ -53,19 +53,19 @@ export interface Catalog {
 
 /** Nilai bawaan — dipakai bila tabel `settings` belum terisi / DB tidak terjangkau. */
 export const FALLBACK_SETTINGS: Record<string, string> = {
-  site_name: 'Fortiva Shop',
+  site_name: 'Akirovadigits',
   whatsapp_cs: '6281234567890',
   whatsapp_label: 'CS WhatsApp · 08.00–22.00 WIB',
   qris_image_url: '',
-  qris_merchant: 'Fortiva Shop',
+  qris_merchant: 'Akirovadigits',
   payment_instructions:
     'Scan QRIS dengan aplikasi bank atau e-wallet apa pun. Setelah membayar, tekan tombol konfirmasi agar laporan pembayaran kamu diperiksa tim kami.',
-  announcement: 'GATEWAY PPOB AKTIF 24 JAM',
+  announcement: 'PULSA, DATA, PLN & E-WALLET DALAM SATU TEMPAT',
   hero_title: 'Urus Tagihan & Isi Saldo,',
   hero_title_accent: 'Tanpa Ribet.',
   hero_subtitle:
     'Dari pulsa dan paket data hingga token listrik PLN dan tagihan rutin — semua dalam satu tempat, dibayar praktis pakai QRIS.',
-  support_email: 'cs@fortivashop.id',
+  support_email: 'cs@akirovadigits.com',
 };
 
 /** Nomor CS cadangan bila pengaturan kosong. */

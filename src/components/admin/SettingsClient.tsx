@@ -117,7 +117,7 @@ export function SettingsClient({
           className={`mb-4 rounded-xl border px-3.5 py-2.5 text-[12px] font-medium ${
             message.tone === 'ok'
               ? 'border-[#16803C]/25 bg-[#16803C]/5 text-[#16803C]'
-              : 'border-[#F2352B]/25 bg-[#F2352B]/5 text-[#F2352B]'
+              : 'border-[#FF206E]/25 bg-[#FF206E]/5 text-[#FF206E]'
           }`}
         >
           {message.text}
@@ -128,10 +128,10 @@ export function SettingsClient({
         {groups.map(([groupName, items]) => (
           <section
             key={groupName}
-            className="rounded-2xl border border-[#E5E3DC] bg-white shadow-sm"
+            className="rounded-2xl border border-[#E3E6D8] bg-white shadow-sm"
           >
-            <header className="border-b border-[#EFEDE7] px-5 py-4">
-              <h2 className="text-[15px] font-bold text-[#111827]">
+            <header className="border-b border-[#ECEFE2] px-5 py-4">
+              <h2 className="text-[15px] font-bold text-[#0C0F0A]">
                 {GROUP_TITLES[groupName] ?? groupName}
               </h2>
             </header>
@@ -146,7 +146,7 @@ export function SettingsClient({
                       hint="JPG, PNG, atau WEBP · maksimal 2MB"
                       value={values[item.key] ?? ''}
                       onChange={(url) => setValues((prev) => ({ ...prev, [item.key]: url }))}
-                      folder="fortiva/qris"
+                      folder="akirova/qris"
                       aspect="square"
                     />
                   );
@@ -197,10 +197,10 @@ export function SettingsClient({
       </div>
 
       {/* ------------------ Rekening Bank ------------------ */}
-      <section className="mt-8 rounded-2xl border border-[#E5E3DC] bg-white shadow-sm">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEDE7] px-5 py-4">
+      <section className="mt-8 rounded-2xl border border-[#E3E6D8] bg-white shadow-sm">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ECEFE2] px-5 py-4">
           <div>
-            <h2 className="text-[15px] font-bold text-[#111827]">Rekening Bank</h2>
+            <h2 className="text-[15px] font-bold text-[#0C0F0A]">Rekening Bank</h2>
             <p className="mt-0.5 text-[12px] text-[#6B7280]">
               Ditampilkan sebagai alternatif pembayaran transfer.
             </p>
@@ -230,7 +230,7 @@ export function SettingsClient({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#EFEDE7] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
+                  <tr className="border-b border-[#ECEFE2] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
                     <th className="px-3 py-3 font-bold">Bank</th>
                     <th className="px-3 py-3 font-bold">Nomor Rekening</th>
                     <th className="px-3 py-3 font-bold">Atas Nama</th>
@@ -240,7 +240,7 @@ export function SettingsClient({
                 </thead>
                 <tbody>
                   {initialBankAccounts.map((account) => (
-                    <tr key={account.id} className="border-b border-[#F5F4F0] last:border-0 hover:bg-[#F7F6F2]">
+                    <tr key={account.id} className="border-b border-[#F4F5EE] last:border-0 hover:bg-[#F6F7F0]">
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2.5">
                           {account.logo_url ? (
@@ -252,16 +252,16 @@ export function SettingsClient({
                               className="h-7 w-7 rounded-md object-contain"
                             />
                           ) : (
-                            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F7F6F2] text-[#6B7280]">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#F6F7F0] text-[#6B7280]">
                               <IconBank className="h-3.5 w-3.5" />
                             </span>
                           )}
-                          <span className="text-[12px] font-semibold text-[#111827]">
+                          <span className="text-[12px] font-semibold text-[#0C0F0A]">
                             {account.bank_name}
                           </span>
                         </div>
                       </td>
-                      <td className="num-tabular px-3 py-3 font-mono text-[12px] text-[#111827]">
+                      <td className="num-tabular px-3 py-3 font-mono text-[12px] text-[#0C0F0A]">
                         {account.account_number}
                       </td>
                       <td className="px-3 py-3 text-[12px] text-[#374151]">{account.account_name}</td>
@@ -313,15 +313,15 @@ export function SettingsClient({
 
       {bankForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
-          <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-xl">
-            <header className="flex items-start justify-between gap-3 border-b border-[#EFEDE7] px-5 py-4">
-              <h2 className="text-[15px] font-bold text-[#111827]">
+          <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-xl">
+            <header className="flex items-start justify-between gap-3 border-b border-[#ECEFE2] px-5 py-4">
+              <h2 className="text-[15px] font-bold text-[#0C0F0A]">
                 {bankForm.id ? 'Ubah Rekening' : 'Tambah Rekening'}
               </h2>
               <button
                 type="button"
                 onClick={() => setBankForm(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F7F6F2] hover:text-[#111827]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F6F7F0] hover:text-[#0C0F0A]"
                 aria-label="Tutup"
               >
                 <IconClose className="h-4 w-4" />
@@ -365,7 +365,7 @@ export function SettingsClient({
                   id="bank-owner"
                   value={bankForm.accountName}
                   onChange={(event) => setBankForm({ ...bankForm, accountName: event.target.value })}
-                  placeholder="PT Fortiva Digital Nusantara"
+                  placeholder="Nama pemilik rekening"
                   className={inputClass}
                 />
               </div>
@@ -387,7 +387,7 @@ export function SettingsClient({
                 label="Logo Bank"
                 value={bankForm.logoUrl}
                 onChange={(url) => setBankForm((prev) => (prev ? { ...prev, logoUrl: url } : prev))}
-                folder="fortiva/bank"
+                folder="akirova/bank"
                 aspect="square"
               />
 
@@ -396,15 +396,15 @@ export function SettingsClient({
                   type="checkbox"
                   checked={bankForm.isActive}
                   onChange={(event) => setBankForm({ ...bankForm, isActive: event.target.checked })}
-                  className="h-4 w-4 rounded border-[#E5E3DC] accent-[#F2352B]"
+                  className="h-4 w-4 rounded border-[#E3E6D8] accent-[#FF206E]"
                 />
-                <span className="text-[13px] font-semibold text-[#111827]">
+                <span className="text-[13px] font-semibold text-[#0C0F0A]">
                   Tampilkan di halaman toko
                 </span>
               </label>
             </div>
 
-            <footer className="flex justify-end gap-2 border-t border-[#EFEDE7] px-5 py-4">
+            <footer className="flex justify-end gap-2 border-t border-[#ECEFE2] px-5 py-4">
               <button type="button" onClick={() => setBankForm(null)} className={btnSecondary}>
                 Batal
               </button>

@@ -27,7 +27,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   };
 
   return (
-    <div className="bg-[#F7F6F2] text-[#111827] min-h-screen flex flex-col antialiased">
+    <div className="bg-[#F6F7F0] text-[#0C0F0A] min-h-screen flex flex-col antialiased">
       {/* Global Header */}
       <Header onOpenSearch={() => setIsSearchOpen(true)} searchQuery="" />
 

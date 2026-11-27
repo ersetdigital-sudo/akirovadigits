@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
               Kontak
             </h4>
             <a
-              href={whatsappUrl(settings, 'Halo Fortiva Shop, saya butuh bantuan')}
+              href={whatsappUrl(settings, 'Halo Akirovadigits, saya butuh bantuan')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs font-semibold text-stone-700 hover:text-brand-navy transition-colors"
@@ -110,7 +110,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-          <p>© 2026 {setting(settings, 'site_name', 'Fortiva Shop')}. Seluruh hak cipta dilindungi.</p>
+          <p>© 2026 {setting(settings, 'site_name', 'Akirovadigits')}. Seluruh hak cipta dilindungi.</p>
           <div className="flex items-center gap-4">
             <Link href="/kebijakan-privasi" className="hover:text-brand-navy transition-colors">
               Kebijakan Privasi

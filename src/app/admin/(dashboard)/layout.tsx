@@ -4,7 +4,7 @@ import { getAdminUser } from '@/lib/supabase/server';
 import { AdminShell } from '@/components/admin/AdminShell';
 
 export const metadata: Metadata = {
-  title: 'Panel Admin · Fortiva Shop',
+  title: 'Panel Admin · Akirovadigits',
   robots: { index: false, follow: false },
 };
 

@@ -23,13 +23,13 @@ const FLOW: { title: string; body: string; icon: IconName; tone: string }[] = [
   },
   {
     title: 'Pastikan merchant & nominal',
-    body: 'Periksa layar konfirmasi aplikasi Anda: nama merchant resmi adalah FORTIVA DIGITAL. Pastikan total nominal sesuai tagihan pesanan Anda.',
+    body: 'Periksa layar konfirmasi aplikasi Anda: nama merchant resmi adalah AKIROVADIGITS. Pastikan total nominal sesuai tagihan pesanan Anda.',
     icon: 'price_check',
-    tone: 'bg-blue-50 text-brand-blue',
+    tone: 'bg-rose-50 text-brand-blue',
   },
   {
     title: 'Konfirmasi PIN & selesai',
-    body: 'Masukkan PIN keamanan Anda. Setelah konfirmasi berhasil, faktur pembayaran dan nomor seri (SN) atau token langsung bisa diperiksa di Fortiva Shop.',
+    body: 'Masukkan PIN keamanan Anda. Setelah konfirmasi berhasil, faktur pembayaran dan nomor seri (SN) atau token langsung bisa diperiksa di Akirovadigits.',
     icon: 'verified_user',
     tone: 'bg-emerald-50 text-brand-green',
   },
@@ -45,13 +45,13 @@ interface AppGuide {
 const BANKING: AppGuide[] = [
   {
     badge: 'BCA',
-    badgeClass: 'bg-blue-600',
+    badgeClass: 'bg-brand-navy',
     name: 'BCA Mobile / myBCA',
     steps: [
       'Buka aplikasi BCA mobile atau myBCA.',
       'Pilih menu QRIS di bagian tengah bawah layar.',
       'Arahkan kamera ke barcode QRIS atau pilih unggah dari galeri.',
-      'Periksa detail: nama penerima FORTIVA DIGITAL.',
+      'Periksa detail: nama penerima AKIROVADIGITS.',
       'Masukkan PIN m-BCA Anda dan simpan bukti transaksi.',
     ],
   },
@@ -69,12 +69,12 @@ const BANKING: AppGuide[] = [
   },
   {
     badge: 'BRI',
-    badgeClass: 'bg-blue-700',
+    badgeClass: 'bg-[#E0115E]',
     name: 'BRImo (Bank BRI)',
     steps: [
       'Buka aplikasi BRImo di ponsel Anda.',
       'Tekan ikon QRIS pada halaman beranda.',
-      'Scan kode atau unggah gambar barcode QRIS Fortiva Shop.',
+      'Scan kode atau unggah gambar barcode QRIS Akirovadigits.',
       'Periksa nama merchant dan sumber rekening pendebetan.',
       'Masukkan PIN BRImo untuk menyelesaikan transaksi.',
     ],
@@ -87,7 +87,7 @@ const BANKING: AppGuide[] = [
       'Masuk ke aplikasi BNI Mobile Banking.',
       'Tekan tombol menu QRIS di bagian navigasi bawah.',
       'Arahkan kamera ke barcode QRIS atau pilih foto dari memori ponsel.',
-      'Pastikan nama merchant tertera FORTIVA DIGITAL.',
+      'Pastikan nama merchant tertera AKIROVADIGITS.',
       'Ketik Password Transaksi BNI Anda.',
     ],
   },
@@ -101,14 +101,14 @@ const EWALLET: AppGuide[] = [
     steps: [
       'Buka aplikasi GoPay atau Gojek.',
       'Tekan menu Bayar (ikon scan QR).',
-      'Arahkan kamera ke barcode QRIS Fortiva Shop.',
+      'Arahkan kamera ke barcode QRIS Akirovadigits.',
       'Periksa rincian penerima dan klik Konfirmasi & Bayar.',
       'Masukkan 6 digit PIN GoPay Anda.',
     ],
   },
   {
     badge: 'D',
-    badgeClass: 'bg-blue-500',
+    badgeClass: 'bg-brand-red',
     name: 'DANA Dompet Digital',
     steps: [
       'Buka aplikasi DANA.',
@@ -125,7 +125,7 @@ const EWALLET: AppGuide[] = [
     steps: [
       'Buka aplikasi OVO.',
       'Pilih menu QRIS di beranda aplikasi.',
-      'Pindai barcode QRIS yang tampil di layar Fortiva Shop.',
+      'Pindai barcode QRIS yang tampil di layar Akirovadigits.',
       'Pilih sumber dana (OVO Cash).',
       'Tekan Bayar dan masukkan Security Code OVO.',
     ],
@@ -162,7 +162,7 @@ export const PanduanPage: React.FC = () => {
 
       {/* Header */}
       <header className="mb-7 sm:mb-10 max-w-3xl">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[11px] font-bold text-brand-blue uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-[11px] font-bold text-brand-blue uppercase tracking-wider mb-3">
           <Icon name="qr_code_scanner" className="w-3.5 h-3.5" />
           Panduan Resmi Pembayaran QRIS
         </div>
@@ -171,10 +171,10 @@ export const PanduanPage: React.FC = () => {
         </h1>
         <p className="text-sm sm:text-base text-stone-600 mt-2 leading-relaxed">
           Pelajari tata cara menyelesaikan pembayaran menggunakan kode QRIS standar nasional di
-          Fortiva Shop — lewat m-Banking perbankan maupun e-wallet resmi di Indonesia.
+          Akirovadigits — lewat m-Banking perbankan maupun e-wallet resmi di Indonesia.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {['Tanpa biaya admin', 'Verifikasi detik', 'QRIS dinamis'].map((t) => (
+          {['Tanpa biaya admin', 'Verifikasi admin', 'Bayar via QRIS'].map((t) => (
             <span
               key={t}
               className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-white border border-stone-200/90 rounded-full px-3 py-1"
@@ -224,7 +224,7 @@ export const PanduanPage: React.FC = () => {
               Belum yakin langkah berikutnya? Tim CS siap membantu verifikasi pembayaran kamu.
             </p>
             <a
-              href={whatsappUrl(settings, 'Halo CS Fortiva Shop, saya butuh bantuan pembayaran QRIS')}
+              href={whatsappUrl(settings, 'Halo CS Akirovadigits, saya butuh bantuan pembayaran QRIS')}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
@@ -283,7 +283,7 @@ export const PanduanPage: React.FC = () => {
             className="rounded-2xl border border-stone-200/90 bg-white p-5 sm:p-6 shadow-2xs scroll-mt-24"
           >
             <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center text-xs font-bold num-tabular shrink-0">
+              <span className="w-8 h-8 rounded-lg bg-rose-50 text-brand-blue flex items-center justify-center text-xs font-bold num-tabular shrink-0">
                 02
               </span>
               <h2 className="text-base font-extrabold text-brand-navy">Petunjuk Per Aplikasi</h2>
@@ -338,14 +338,14 @@ export const PanduanPage: React.FC = () => {
               </div>
               <h3 className="text-sm font-extrabold text-brand-navy">Memastikan Nominal Sesuai</h3>
               <p className="text-xs text-stone-600 mt-2 leading-relaxed">
-                Pada QRIS Dinamis Fortiva Shop, nominal tagihan otomatis tertanam di dalam kode QR.
-                Anda tidak perlu mengetikkan angka pembayaran manual. Pastikan saldo rekening atau
-                dompet digital mencukupi untuk total yang tertera.
+                Ketik nominal sesuai total yang tertera di layar checkout saat membayar lewat QRIS.
+                Pastikan saldo rekening atau dompet digital mencukupi, lalu periksa kembali angkanya
+                sebelum menekan bayar.
               </p>
             </div>
 
             <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-2xs flex flex-col">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 text-brand-blue flex items-center justify-center mb-3">
                 <Icon name="search_check" className="w-5 h-5" />
               </div>
               <h3 className="text-sm font-extrabold text-brand-navy">Memeriksa Status Transaksi</h3>
@@ -406,7 +406,7 @@ export const PanduanPage: React.FC = () => {
               <li className="flex gap-2.5 text-xs text-stone-600 leading-relaxed">
                 <Icon name="check" className="w-3.5 h-3.5 mt-1 text-brand-green shrink-0" strokeWidth={3} />
                 <span>
-                  Hubungi CS WhatsApp resmi Fortiva Shop dengan melampirkan nomor invoice dan
+                  Hubungi CS WhatsApp resmi Akirovadigits dengan melampirkan nomor invoice dan
                   bukti transaksi Anda. Tim kami akan mengecek langsung ke provider.
                 </span>
               </li>
@@ -414,7 +414,7 @@ export const PanduanPage: React.FC = () => {
           </section>
 
           {/* 6. CTA */}
-          <div className="p-5 sm:p-7 rounded-3xl bg-[#FFE78F]/85 border border-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-brand-navy">
+          <div className="p-5 sm:p-7 rounded-3xl bg-[#FBFF12]/85 border border-yellow-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 text-brand-navy">
             <div>
               <h3 className="text-base sm:text-lg font-extrabold">Siap Bertransaksi?</h3>
               <p className="text-xs text-stone-700 mt-1 max-w-lg">
@@ -430,7 +430,7 @@ export const PanduanPage: React.FC = () => {
                 Kembali ke Katalog
               </Link>
               <a
-                href={whatsappUrl(settings, 'Halo CS Fortiva Shop, saya butuh bantuan pembayaran QRIS')}
+                href={whatsappUrl(settings, 'Halo CS Akirovadigits, saya butuh bantuan pembayaran QRIS')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs text-center"

@@ -14,7 +14,7 @@ export const runtime = 'nodejs';
  * Body: multipart/form-data { file, folder? }. Balasan: { url }.
  */
 
-/** Satu atau dua segmen, mis. "qris" atau "fortiva/kategori". */
+/** Satu atau dua segmen, mis. "qris" atau "akirova/kategori". */
 const FOLDER_PATTERN = /^[a-z0-9-]{1,32}(\/[a-z0-9-]{1,32})?$/;
 
 const reply = (error: string, status: number) => NextResponse.json({ error }, { status });
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
   const rawFolder = form?.get('folder');
   const folder =
-    typeof rawFolder === 'string' && FOLDER_PATTERN.test(rawFolder) ? rawFolder : 'fortiva';
+    typeof rawFolder === 'string' && FOLDER_PATTERN.test(rawFolder) ? rawFolder : 'akirova';
 
   try {
     const url = await uploadImage(bytes, mime, folder);

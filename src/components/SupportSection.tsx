@@ -42,7 +42,7 @@ export const SupportSection: React.FC = () => {
                 type="text"
                 value={invoiceQuery}
                 onChange={(e) => setInvoiceQuery(e.target.value)}
-                placeholder="INV-2025-XXXXX"
+                placeholder="INV-2026-XXXXXXXX"
                 className="flex-1 h-10 px-3 text-xs bg-stone-50 border border-stone-200 rounded-lg uppercase tracking-wider font-semibold focus:outline-none focus:bg-white focus:ring-1 focus:ring-brand-navy"
               />
               <button
@@ -61,7 +61,7 @@ export const SupportSection: React.FC = () => {
         {/* Entry 2: Panduan Pembayaran QRIS */}
         <div className="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-2xs flex flex-col justify-between">
           <div>
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-3">
+            <div className="w-10 h-10 rounded-xl bg-rose-50 text-brand-blue flex items-center justify-center mb-3">
               <Icon name="menu_book" className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold text-brand-navy">
@@ -121,7 +121,7 @@ export const SupportSection: React.FC = () => {
             </div>
           </div>
           <a
-            href={whatsappUrl(settings, 'Halo Fortiva Shop, saya butuh bantuan teknis pesanan')}
+            href={whatsappUrl(settings, 'Halo Akirovadigits, saya butuh bantuan teknis pesanan')}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 w-full h-10 rounded-lg bg-brand-green hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs"

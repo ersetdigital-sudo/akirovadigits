@@ -217,7 +217,7 @@ export function ProductsClient({
           className={`mb-4 rounded-xl border px-3.5 py-2.5 text-[12px] font-medium ${
             message.tone === 'ok'
               ? 'border-[#16803C]/25 bg-[#16803C]/5 text-[#16803C]'
-              : 'border-[#F2352B]/25 bg-[#F2352B]/5 text-[#F2352B]'
+              : 'border-[#FF206E]/25 bg-[#FF206E]/5 text-[#FF206E]'
           }`}
         >
           {message.text}
@@ -231,10 +231,10 @@ export function ProductsClient({
           description="Tambahkan nominal atau paket pertama untuk kategori ini."
         />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-sm">
           <table className="w-full min-w-[820px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#EFEDE7] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
+              <tr className="border-b border-[#ECEFE2] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
                 <th className="px-5 py-3 font-bold">Produk</th>
                 <th className="px-5 py-3 font-bold">Kategori</th>
                 <th className="px-5 py-3 font-bold">Provider</th>
@@ -245,7 +245,7 @@ export function ProductsClient({
             </thead>
             <tbody>
               {visible.map((product) => (
-                <tr key={product.id} className="border-b border-[#F5F4F0] last:border-0 hover:bg-[#F7F6F2]">
+                <tr key={product.id} className="border-b border-[#F4F5EE] last:border-0 hover:bg-[#F6F7F0]">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
                       {product.image_url ? (
@@ -257,12 +257,12 @@ export function ProductsClient({
                           className="h-9 w-9 rounded-lg object-cover"
                         />
                       ) : (
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#6B7280]">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6F7F0] text-[#6B7280]">
                           <IconBox className="h-4 w-4" />
                         </span>
                       )}
                       <div>
-                        <p className="text-[12px] font-semibold text-[#111827]">{product.label}</p>
+                        <p className="text-[12px] font-semibold text-[#0C0F0A]">{product.label}</p>
                         <p className="text-[11px] text-[#6B7280]">{product.description || '—'}</p>
                       </div>
                     </div>
@@ -274,7 +274,7 @@ export function ProductsClient({
                         product.provider_code)
                       : '—'}
                   </td>
-                  <td className="num-tabular px-5 py-3 text-right text-[12px] font-semibold text-[#111827]">
+                  <td className="num-tabular px-5 py-3 text-right text-[12px] font-semibold text-[#0C0F0A]">
                     {formatRupiah(product.price)}
                   </td>
                   <td className="px-5 py-3">
@@ -330,15 +330,15 @@ export function ProductsClient({
 
       {form && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
-          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-xl">
-            <header className="flex items-start justify-between gap-3 border-b border-[#EFEDE7] px-5 py-4">
-              <h2 className="text-[15px] font-bold text-[#111827]">
+          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-xl">
+            <header className="flex items-start justify-between gap-3 border-b border-[#ECEFE2] px-5 py-4">
+              <h2 className="text-[15px] font-bold text-[#0C0F0A]">
                 {form.id ? 'Ubah Produk' : 'Tambah Produk'}
               </h2>
               <button
                 type="button"
                 onClick={() => setForm(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F7F6F2] hover:text-[#111827]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F6F7F0] hover:text-[#0C0F0A]"
                 aria-label="Tutup"
               >
                 <IconClose className="h-4 w-4" />
@@ -485,15 +485,15 @@ export function ProductsClient({
                   type="checkbox"
                   checked={form.isActive}
                   onChange={(event) => setForm({ ...form, isActive: event.target.checked })}
-                  className="h-4 w-4 rounded border-[#E5E3DC] accent-[#F2352B]"
+                  className="h-4 w-4 rounded border-[#E3E6D8] accent-[#FF206E]"
                 />
-                <span className="text-[13px] font-semibold text-[#111827]">
+                <span className="text-[13px] font-semibold text-[#0C0F0A]">
                   Tampilkan di halaman toko
                 </span>
               </label>
             </div>
 
-            <footer className="flex justify-end gap-2 border-t border-[#EFEDE7] px-5 py-4">
+            <footer className="flex justify-end gap-2 border-t border-[#ECEFE2] px-5 py-4">
               <button type="button" onClick={() => setForm(null)} className={btnSecondary}>
                 Batal
               </button>

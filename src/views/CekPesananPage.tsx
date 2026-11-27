@@ -276,12 +276,6 @@ export const CekPesananPage: React.FC = () => {
     window.setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const fillDemo = () => {
-    setInvoiceInput('INV-2025-91204');
-    setDestInput('081234567890');
-    setErrorMessage(null);
-  };
-
   const resetSearch = () => {
     setVerifiedOrder(null);
     setErrorMessage(null);
@@ -303,7 +297,7 @@ export const CekPesananPage: React.FC = () => {
 
       {/* Page Header */}
       <header className="mb-7 sm:mb-10">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[11px] font-bold text-brand-blue uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-[11px] font-bold text-brand-blue uppercase tracking-wider mb-3">
           <ShieldIcon className="w-3.5 h-3.5" />
           Verifikasi Transaksi
         </div>
@@ -314,7 +308,7 @@ export const CekPesananPage: React.FC = () => {
           Masukkan nomor invoice dan nomor tujuan untuk melihat status serta rincian transaksi Anda.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {['Tanpa login', 'Nomor dimasking', 'Enkripsi 256-bit'].map((t) => (
+          {['Tanpa login', 'Nomor dimasking', 'Koneksi HTTPS'].map((t) => (
             <span
               key={t}
               className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-600 bg-white border border-stone-200/90 rounded-full px-3 py-1"
@@ -364,7 +358,7 @@ export const CekPesananPage: React.FC = () => {
                         setInvoiceInput(e.target.value);
                         if (errorMessage) setErrorMessage(null);
                       }}
-                      placeholder="Contoh: INV-2025-91204"
+                      placeholder="Contoh: INV-2026-K7M3Q9XB"
                       className="w-full h-12 pl-11 pr-4 bg-stone-50 text-sm font-semibold uppercase tracking-wider text-brand-navy rounded-xl border border-stone-200 focus:outline-none focus:bg-white focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/10 transition-all placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-stone-400"
                     />
                   </div>
@@ -418,17 +412,6 @@ export const CekPesananPage: React.FC = () => {
                 )}
               </button>
 
-              <div className="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-stone-400">Belum punya data?</span>
-                <button
-                  type="button"
-                  onClick={fillDemo}
-                  className="text-[11px] font-bold text-brand-blue hover:underline cursor-pointer inline-flex items-center gap-1"
-                >
-                  <SparkIcon className="w-3 h-3" />
-                  Isi contoh data uji
-                </button>
-              </div>
             </form>
 
             {/* Kartu bantuan (desktop) */}
@@ -444,7 +427,7 @@ export const CekPesananPage: React.FC = () => {
                 refund.
               </p>
               <a
-                href={whatsappUrl(settings, 'Halo CS Fortiva Shop, saya butuh bantuan terkait pesanan')}
+                href={whatsappUrl(settings, 'Halo CS Akirovadigits, saya butuh bantuan terkait pesanan')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
@@ -542,7 +525,7 @@ export const CekPesananPage: React.FC = () => {
                     <p className="text-xs text-stone-600 mt-1 leading-relaxed">{errorMessage}</p>
                     <div className="mt-4 pt-4 border-t border-stone-100 flex flex-wrap items-center gap-x-4 gap-y-2">
                       <a
-                        href={whatsappUrl(settings, 'Halo CS Fortiva Shop, saya butuh bantuan terkait pesanan')}
+                        href={whatsappUrl(settings, 'Halo CS Akirovadigits, saya butuh bantuan terkait pesanan')}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"
@@ -611,8 +594,8 @@ export const CekPesananPage: React.FC = () => {
                   {/* Garis sobekan struk */}
                   <div className="relative">
                     <div className="border-t-2 border-dashed border-stone-200 mx-5 sm:mx-6" />
-                    <span className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#F7F6F2]" />
-                    <span className="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#F7F6F2]" />
+                    <span className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#F6F7F0]" />
+                    <span className="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#F6F7F0]" />
                   </div>
 
                   {/* Rincian */}
@@ -636,7 +619,7 @@ export const CekPesananPage: React.FC = () => {
                   {/* Token Listrik */}
                   {verifiedOrder.tokenPln && (
                     <div className="px-5 sm:px-6 pb-5">
-                      <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                      <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200">
                         <div className="flex items-center justify-between gap-3 mb-2">
                           <span className="text-[11px] font-bold text-brand-blue uppercase tracking-wider">
                             Token Listrik 20 Digit

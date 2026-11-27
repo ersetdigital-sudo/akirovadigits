@@ -97,7 +97,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
   const { navigate } = useRouter();
   const { settings, bankAccounts } = useCatalog();
   const qrisImage = setting(settings, 'qris_image_url', '');
-  const qrisMerchant = setting(settings, 'qris_merchant', 'Fortiva Shop');
+  const qrisMerchant = setting(settings, 'qris_merchant', 'Akirovadigits');
   const paymentInstructions = setting(
     settings,
     'payment_instructions',
@@ -252,7 +252,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
                     accent={tx.adminFee === 0 ? 'success' : 'default'}
                   />
                 </div>
-                <div className="p-4 bg-[#FFE78F]/40 border-t border-amber-200/70 flex items-center justify-between">
+                <div className="p-4 bg-[#FBFF12]/40 border-t border-yellow-200/70 flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-stone-600">
                     Total Bayar
                   </span>
@@ -289,7 +289,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
           {step === 'payment' && (
             <div className="space-y-4 animate-fade-up">
               <div className="text-center">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-blue bg-blue-50 px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-blue bg-rose-50 px-3 py-1 rounded-full">
                   QRIS · Standar Nasional
                 </span>
                 <div className="mt-2 text-xl sm:text-2xl font-extrabold text-brand-navy num-tabular">
@@ -312,19 +312,19 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
                 <svg
                   viewBox="0 0 100 100"
                   className="w-full h-full"
-                  fill="#111827"
+                  fill="#0C0F0A"
                   role="img"
                   aria-label="Kode QRIS"
                 >
-                  <rect x="4" y="4" width="26" height="26" rx="6" fill="#111827" />
+                  <rect x="4" y="4" width="26" height="26" rx="6" fill="#0C0F0A" />
                   <rect x="8" y="8" width="18" height="18" rx="3" fill="#fff" />
-                  <rect x="12" y="12" width="10" height="10" rx="1.5" fill="#111827" />
-                  <rect x="70" y="4" width="26" height="26" rx="6" fill="#111827" />
+                  <rect x="12" y="12" width="10" height="10" rx="1.5" fill="#0C0F0A" />
+                  <rect x="70" y="4" width="26" height="26" rx="6" fill="#0C0F0A" />
                   <rect x="74" y="8" width="18" height="18" rx="3" fill="#fff" />
-                  <rect x="78" y="12" width="10" height="10" rx="1.5" fill="#111827" />
-                  <rect x="4" y="70" width="26" height="26" rx="6" fill="#111827" />
+                  <rect x="78" y="12" width="10" height="10" rx="1.5" fill="#0C0F0A" />
+                  <rect x="4" y="70" width="26" height="26" rx="6" fill="#0C0F0A" />
                   <rect x="8" y="74" width="18" height="18" rx="3" fill="#fff" />
-                  <rect x="12" y="78" width="10" height="10" rx="1.5" fill="#111827" />
+                  <rect x="12" y="78" width="10" height="10" rx="1.5" fill="#0C0F0A" />
                   <circle cx="40" cy="8" r="2.6" />
                   <circle cx="48" cy="14" r="2.2" />
                   <circle cx="56" cy="8" r="2.6" />
@@ -336,7 +336,7 @@ export const CheckoutSheet: React.FC<CheckoutSheetProps> = ({
                   <circle cx="18" cy="48" r="2.2" />
                   <circle cx="8" cy="56" r="2.2" />
                   <circle cx="20" cy="60" r="2.6" />
-                  <circle cx="36" cy="36" r="2.4" fill="#F2352B" />
+                  <circle cx="36" cy="36" r="2.4" fill="#FF206E" />
                   <circle cx="48" cy="42" r="2.6" />
                   <circle cx="60" cy="36" r="2.2" />
                   <circle cx="72" cy="40" r="2.6" />

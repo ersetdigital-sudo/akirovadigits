@@ -1,4 +1,4 @@
-# Fortiva Shop
+# Akirovadigits
 
 Lokapasar Produk Digital dan PPOB Resmi — dibangun dengan **Next.js (App Router)**, React 19, TypeScript, dan Tailwind CSS v4.
 

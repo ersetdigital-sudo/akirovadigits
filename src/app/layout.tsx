@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import '../index.css';
 
 export const metadata: Metadata = {
-  title: 'Fortiva Shop | Marketplace Produk Digital & PPOB',
+  title: 'Akirovadigits | Marketplace Produk Digital & PPOB',
   description:
-    'Fortiva Shop menyediakan pulsa, paket data, token PLN, uang elektronik, dan pembayaran tagihan. Transaksi praktis dengan pembayaran QRIS.',
+    'Akirovadigits menyediakan pulsa, paket data, token PLN, uang elektronik, dan pembayaran tagihan. Transaksi praktis dengan pembayaran QRIS.',
   keywords: [
     'marketplace produk digital',
     'PPOB',
@@ -20,16 +20,16 @@ export const metadata: Metadata = {
     'QRIS',
   ],
   openGraph: {
-    title: 'Fortiva Shop | Kebutuhan Digital dalam Satu Tempat',
+    title: 'Akirovadigits | Kebutuhan Digital dalam Satu Tempat',
     description:
       'Pulsa, paket data, PLN, uang elektronik, dan berbagai pembayaran tagihan. Pilih produk dan bayar praktis melalui QRIS.',
     type: 'website',
-    siteName: 'Fortiva Shop',
+    siteName: 'Akirovadigits',
     locale: 'id_ID',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fortiva Shop | Kebutuhan Digital dalam Satu Tempat',
+    title: 'Akirovadigits | Kebutuhan Digital dalam Satu Tempat',
     description:
       'Pulsa, paket data, PLN, uang elektronik, dan berbagai pembayaran tagihan. Pilih produk dan bayar praktis melalui QRIS.',
   },
@@ -40,7 +40,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Wajib agar env(safe-area-inset-*) aktif di iOS (notch / home indicator)
   viewportFit: 'cover',
-  themeColor: '#F7F6F2',
+  themeColor: '#F6F7F0',
 };
 
 export default function RootLayout({
@@ -50,7 +50,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body className="bg-[#F7F6F2] text-[#111827] antialiased">
+      <body className="bg-[#F6F7F0] text-[#0C0F0A] antialiased">
         {/* Google Fonts (React 19 hoists these <link> tags into <head>) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

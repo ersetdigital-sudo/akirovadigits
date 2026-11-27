@@ -21,8 +21,8 @@ const STATS = [
 
 const TRUST: { icon: IconName; text: string; color: string }[] = [
   { icon: 'verified_user', text: 'QRIS Standar Nasional', color: 'text-brand-green' },
-  { icon: 'security', text: 'Enkripsi 256-bit', color: 'text-brand-blue' },
-  { icon: 'check_circle', text: 'Biller tersambung', color: 'text-emerald-600' },
+  { icon: 'security', text: 'Koneksi HTTPS aman', color: 'text-brand-blue' },
+  { icon: 'check_circle', text: 'Diverifikasi admin', color: 'text-emerald-600' },
 ];
 
 export const Hero: React.FC<HeroProps> = ({
@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75" />
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-red" />
               </span>
-              {setting(settings, 'announcement', 'GATEWAY PPOB AKTIF 24 JAM')}
+              {setting(settings, 'announcement', 'PULSA, DATA, PLN & E-WALLET DALAM SATU TEMPAT')}
             </span>
 
             <h1 className="text-[34px] leading-[1.06] sm:text-5xl lg:text-[58px] font-extrabold text-brand-navy tracking-[-0.035em]">
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({
                     </span>
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold text-stone-500 uppercase tracking-wider">
-                        Flash Fulfillment
+                        Pulsa Reguler
                       </div>
                       <div className="text-base font-extrabold text-brand-navy group-hover:text-brand-red transition-colors truncate">
                         Pulsa 50.000
@@ -152,7 +152,7 @@ export const Hero: React.FC<HeroProps> = ({
                     Telkomsel · Indosat · XL · Tri
                   </span>
                   <span className="text-[11px] font-bold text-brand-green shrink-0">
-                    Masuk 1–5 detik
+                    Setelah verifikasi
                   </span>
                 </div>
               </button>
@@ -161,10 +161,10 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={() => onQuickSelect('pln', '100.000', 'PLN Prabayar')}
-                className="group w-full text-left bg-brand-blue hover:bg-blue-700 text-white rounded-2xl p-4 sm:p-5 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="group w-full text-left bg-brand-navy hover:bg-[#1A1F16] text-white rounded-2xl p-4 sm:p-5 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-3 mb-2.5">
-                  <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-blue-100">
+                  <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-white/70">
                     <Icon name="electric_bolt" className="w-4 h-4 text-brand-yellow" />
                     Token PLN Prabayar
                   </span>
@@ -175,7 +175,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="flex items-baseline justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-base font-extrabold">Nominal Rp100.000</div>
-                    <p className="text-[11px] text-blue-100 mt-0.5">
+                    <p className="text-[11px] text-white/70 mt-0.5">
                       20 digit token tampil setelah verifikasi
                     </p>
                   </div>
@@ -189,7 +189,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={() => onQuickSelect('ewallet', '50.000', 'GoPay')}
-                className="group w-full text-left bg-brand-yellow/85 hover:bg-brand-yellow border border-amber-300/80 rounded-2xl p-4 sm:p-5 text-brand-navy shadow-2xs hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="group w-full text-left bg-brand-yellow/85 hover:bg-brand-yellow border border-yellow-300/80 rounded-2xl p-4 sm:p-5 text-brand-navy shadow-2xs hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-stone-800">

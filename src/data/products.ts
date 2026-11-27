@@ -114,7 +114,7 @@ export const NOMINALS_BY_CATEGORY: Record<ProductCategory, NominalItem[]> = {
     { id: 'ew500', label: '500.000', description: 'Masuk penuh tanpa potongan', price: 500500, badge: 'HEMAT' },
   ],
   tagihan: [
-    { id: 'tag1', label: 'Cek & Bayar Tagihan', description: 'Sistem cek inquiry realtime', price: 75000, badge: 'POPULER' },
+    { id: 'tag1', label: 'Cek & Bayar Tagihan', description: 'Tagihan dicek dan diproses admin', price: 75000, badge: 'POPULER' },
     { id: 'tag2', label: 'Tagihan 1 Bulan', description: 'Periode berjalan saat ini', price: 125000 },
     { id: 'tag3', label: 'Tagihan 2 Bulan', description: 'Periode akumulatif', price: 250000 },
   ],

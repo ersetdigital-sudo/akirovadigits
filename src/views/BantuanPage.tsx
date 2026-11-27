@@ -48,19 +48,19 @@ export const BantuanPage: React.FC = () => {
       category: 'Pembayaran',
       question: 'Apakah ada biaya admin tambahan untuk pembayaran via QRIS?',
       answer:
-        'Tidak ada. Pembayaran QRIS di Fortiva Shop bebas biaya admin tambahan. Anda hanya membayar nominal total yang tertera di layar checkout.',
+        'Tidak ada. Pembayaran QRIS di Akirovadigits bebas biaya admin tambahan. Anda hanya membayar nominal total yang tertera di layar checkout.',
     },
     {
       category: 'Pembayaran',
       question: 'Aplikasi apa saja yang dapat digunakan untuk scan QRIS?',
       answer:
-        'Aplikasi perbankan digital (BCA mobile, Livin Mandiri, BRImo, BNI, CIMB, dll) dan e-wallet yang mendukung QRIS (GoPay, DANA, OVO, ShopeePay, LinkAja) dapat digunakan untuk memindai kode QRIS Fortiva Shop.',
+        'Aplikasi perbankan digital (BCA mobile, Livin Mandiri, BRImo, BNI, CIMB, dll) dan e-wallet yang mendukung QRIS (GoPay, DANA, OVO, ShopeePay, LinkAja) dapat digunakan untuk memindai kode QRIS Akirovadigits.',
     },
     {
       category: 'Privasi',
       question: 'Mengapa halaman Cek Pesanan memerlukan nomor tujuan selain nomor invoice?',
       answer:
-        'Ini adalah standar perlindungan privasi pelanggan Fortiva Shop untuk memastikan bahwa rincian transaksi hanya dapat diakses oleh pihak yang berhak dan tidak dapat diintip secara sembarangan oleh pihak lain.',
+        'Ini adalah standar perlindungan privasi pelanggan Akirovadigits untuk memastikan bahwa rincian transaksi hanya dapat diakses oleh pihak yang berhak dan tidak dapat diintip secara sembarangan oleh pihak lain.',
     },
   ];
 
@@ -86,7 +86,7 @@ export const BantuanPage: React.FC = () => {
       <div className="max-w-3xl mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-xs font-bold text-brand-green uppercase tracking-wider mb-3">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Layanan Bantuan Fortiva Shop
+          Layanan Bantuan Akirovadigits
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
           Pusat Bantuan &amp; FAQ
@@ -112,7 +112,7 @@ export const BantuanPage: React.FC = () => {
               <span className="text-xs font-semibold text-stone-700">08.00 – 22.00 WIB</span>
               <span className="text-stone-300">·</span>
               <a
-                href={whatsappUrl(settings, 'Halo CS Fortiva Shop')}
+                href={whatsappUrl(settings, 'Halo CS Akirovadigits')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-emerald-700 hover:underline"
@@ -124,7 +124,7 @@ export const BantuanPage: React.FC = () => {
         </div>
 
         <div className="bg-white rounded-2xl border border-stone-200/90 p-6 flex items-start gap-4 shadow-2xs">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-rose-50 text-brand-blue flex items-center justify-center shrink-0">
             <Icon name="search_check" className="w-6 h-6" />
           </div>
           <div className="flex-1">

@@ -5,9 +5,9 @@ import { KebijakanPrivasiPage } from '../../../views/KebijakanPrivasiPage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Kebijakan Privasi | Fortiva Shop',
+  title: 'Kebijakan Privasi | Akirovadigits',
   description:
-    'Bagaimana Fortiva Shop mengumpulkan, menggunakan, dan melindungi data transaksi pengguna.',
+    'Bagaimana Akirovadigits mengumpulkan, menggunakan, dan melindungi data transaksi pengguna.',
 };
 
 export default function Page() {

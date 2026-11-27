@@ -9,11 +9,11 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-brand-red: #F2352B;
-  --color-brand-red-hover: #DC2626;
-  --color-brand-blue: #245BE8;
-  --color-brand-yellow: #FFE78F;
-  --color-brand-navy: #111827;
+  --color-brand-red: #FF206E;
+  --color-brand-red-hover: #E0115E;
+  --color-brand-blue: #E0115E;
+  --color-brand-yellow: #FBFF12;
+  --color-brand-navy: #0C0F0A;
   --color-brand-green: #16803C;
 }
 
@@ -24,8 +24,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: #F7F6F2;
-  color: #111827;
+  background-color: #F6F7F0;
+  color: #0C0F0A;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
@@ -37,7 +37,7 @@ body {
 }
 
 /* ---------- Checkout flow animations ---------- */
-@keyframes fortiva-fade {
+@keyframes akirova-fade {
   from {
     opacity: 0;
   }
@@ -46,7 +46,7 @@ body {
   }
 }
 
-@keyframes fortiva-pop {
+@keyframes akirova-pop {
   0% {
     opacity: 0;
     transform: translateY(14px) scale(0.97);
@@ -57,7 +57,7 @@ body {
   }
 }
 
-@keyframes fortiva-fade-up {
+@keyframes akirova-fade-up {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -68,7 +68,7 @@ body {
   }
 }
 
-@keyframes fortiva-scan {
+@keyframes akirova-scan {
   0% {
     top: 6%;
     opacity: 0;
@@ -85,7 +85,7 @@ body {
   }
 }
 
-@keyframes fortiva-circle {
+@keyframes akirova-circle {
   from {
     stroke-dashoffset: 300;
   }
@@ -94,7 +94,7 @@ body {
   }
 }
 
-@keyframes fortiva-check {
+@keyframes akirova-check {
   from {
     stroke-dashoffset: 60;
   }
@@ -104,29 +104,29 @@ body {
 }
 
 .animate-fade {
-  animation: fortiva-fade 0.2s ease-out both;
+  animation: akirova-fade 0.2s ease-out both;
 }
 
 .animate-pop {
-  animation: fortiva-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: akirova-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up {
-  animation: fortiva-fade-up 0.35s ease-out both;
+  animation: akirova-fade-up 0.35s ease-out both;
 }
 
 .animate-scan {
-  animation: fortiva-scan 2.6s ease-in-out infinite;
+  animation: akirova-scan 2.6s ease-in-out infinite;
 }
 
 .animate-circle {
   stroke-dasharray: 300;
-  animation: fortiva-circle 0.6s ease-out both;
+  animation: akirova-circle 0.6s ease-out both;
 }
 
 .animate-check {
   stroke-dasharray: 60;
-  animation: fortiva-check 0.45s ease-out 0.25s both;
+  animation: akirova-check 0.45s ease-out 0.25s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

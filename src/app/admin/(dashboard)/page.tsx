@@ -77,7 +77,7 @@ export default async function AdminOverviewPage() {
         action={
           <Link
             href="/admin/pesanan"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F2352B] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#DC2626]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF206E] px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#DC2626]"
           >
             Kelola Pesanan
           </Link>
@@ -149,13 +149,13 @@ export default async function AdminOverviewPage() {
                 <li key={item.label}>
                   <div className="mb-1.5 flex items-center justify-between gap-2">
                     <Badge tone={item.tone}>{item.label}</Badge>
-                    <span className="num-tabular text-[12px] font-semibold text-[#111827]">
+                    <span className="num-tabular text-[12px] font-semibold text-[#0C0F0A]">
                       {formatNumber(item.value)}
                     </span>
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F3F4F6]">
                     <div
-                      className="h-full rounded-full bg-[#111827]"
+                      className="h-full rounded-full bg-[#0C0F0A]"
                       style={{ width: `${percent}%` }}
                     />
                   </div>
@@ -173,7 +173,7 @@ export default async function AdminOverviewPage() {
           action={
             <Link
               href="/admin/pesanan"
-              className="text-[12px] font-semibold text-[#245BE8] hover:underline"
+              className="text-[12px] font-semibold text-[#E0115E] hover:underline"
             >
               Lihat semua →
             </Link>
@@ -191,7 +191,7 @@ export default async function AdminOverviewPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#EFEDE7] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
+                  <tr className="border-b border-[#ECEFE2] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
                     <th className="px-5 py-3 font-bold">Invoice</th>
                     <th className="px-5 py-3 font-bold">Produk</th>
                     <th className="px-5 py-3 text-right font-bold">Total</th>
@@ -203,18 +203,18 @@ export default async function AdminOverviewPage() {
                   {orders.map((order) => (
                     <tr
                       key={order.id}
-                      className="border-b border-[#F5F4F0] last:border-0 hover:bg-[#F7F6F2]"
+                      className="border-b border-[#F4F5EE] last:border-0 hover:bg-[#F6F7F0]"
                     >
-                      <td className="px-5 py-3 font-mono text-[11px] font-semibold text-[#111827]">
+                      <td className="px-5 py-3 font-mono text-[11px] font-semibold text-[#0C0F0A]">
                         {order.invoice_number}
                       </td>
                       <td className="px-5 py-3">
-                        <p className="text-[12px] font-semibold text-[#111827]">
+                        <p className="text-[12px] font-semibold text-[#0C0F0A]">
                           {order.provider_name || order.category_name}
                         </p>
                         <p className="text-[11px] text-[#6B7280]">{order.nominal_label}</p>
                       </td>
-                      <td className="num-tabular px-5 py-3 text-right text-[12px] font-semibold text-[#111827]">
+                      <td className="num-tabular px-5 py-3 text-right text-[12px] font-semibold text-[#0C0F0A]">
                         {formatRupiah(order.total_price)}
                       </td>
                       <td className="px-5 py-3">

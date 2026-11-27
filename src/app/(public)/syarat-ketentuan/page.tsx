@@ -5,9 +5,9 @@ import { SyaratKetentuanPage } from '../../../views/SyaratKetentuanPage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Syarat & Ketentuan | Fortiva Shop',
+  title: 'Syarat & Ketentuan | Akirovadigits',
   description:
-    'Ketentuan penggunaan layanan Fortiva Shop untuk pembelian produk digital dan pembayaran QRIS.',
+    'Ketentuan penggunaan layanan Akirovadigits untuk pembelian produk digital dan pembayaran QRIS.',
 };
 
 export default function Page() {

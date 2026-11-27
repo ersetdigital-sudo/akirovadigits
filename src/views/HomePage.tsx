@@ -22,7 +22,7 @@ const EMPTY_PROVIDER: ProviderItem = {
   name: '-',
   code: '',
   shortName: '-',
-  bgColor: '#111827',
+  bgColor: '#0C0F0A',
   textColor: '#FFFFFF',
 };
 

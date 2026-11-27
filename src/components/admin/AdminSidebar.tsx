@@ -32,7 +32,7 @@ export function AdminSidebar() {
   const pathname = usePathname() ?? '/admin';
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col bg-[#111827] px-4 py-5 lg:flex">
+    <aside className="hidden w-64 shrink-0 flex-col bg-[#0C0F0A] px-4 py-5 lg:flex">
       <SidebarBrand />
       <div className="mt-7 flex-1">
         <SidebarNav pathname={pathname} />
@@ -75,7 +75,7 @@ export function AdminDrawer({ open, onClose }: { open: boolean; onClose: () => v
         role="dialog"
         aria-modal="true"
         aria-label="Navigasi admin"
-        className={`absolute inset-y-0 left-0 flex w-[min(18rem,85vw)] flex-col bg-[#111827] px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-[max(env(safe-area-inset-top),1.25rem)] shadow-[0_24px_60px_-24px_rgba(3,7,18,0.8)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute inset-y-0 left-0 flex w-[min(18rem,85vw)] flex-col bg-[#0C0F0A] px-4 pb-[max(env(safe-area-inset-bottom),1.25rem)] pt-[max(env(safe-area-inset-top),1.25rem)] shadow-[0_24px_60px_-24px_rgba(3,7,18,0.8)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -129,7 +129,7 @@ function SidebarNav({
                 : 'font-semibold text-white/60 hover:bg-white/[0.05] hover:text-white'
             }`}
           >
-            <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-[#F2352B]' : ''}`} />
+            <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-[#FF206E]' : ''}`} />
             <span className="truncate">{label}</span>
           </Link>
         );
@@ -141,11 +141,11 @@ function SidebarNav({
 function SidebarBrand() {
   return (
     <div className="flex items-center gap-2.5 px-1.5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F2352B] text-white">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF206E] text-white">
         <IconBolt className="h-[18px] w-[18px]" />
       </span>
       <span className="text-[15px] font-extrabold tracking-[-0.01em] text-white">
-        Fortiva<span className="text-[#F2352B]">Admin</span>
+        Akirova<span className="text-[#FF206E]">Admin</span>
       </span>
     </div>
   );
@@ -160,7 +160,7 @@ function SidebarFooter() {
       </p>
       <Link
         href="/"
-        className="mt-2 inline-block text-[11px] font-semibold text-[#FFE78F] hover:underline"
+        className="mt-2 inline-block text-[11px] font-semibold text-[#FBFF12] hover:underline"
       >
         ← Lihat toko
       </Link>

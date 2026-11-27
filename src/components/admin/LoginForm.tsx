@@ -10,7 +10,7 @@ import { btnPrimary, inputClass, labelClass } from './ui';
  * Panel ini hanya untuk satu akun admin, jadi email tidak perlu diketik.
  * Bisa ditimpa lewat NEXT_PUBLIC_ADMIN_EMAIL kalau alamatnya berubah.
  */
-const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'admin@fortivashop.id';
+const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || 'admin@akirovadigits.com';
 
 export function LoginForm() {
   const router = useRouter();
@@ -105,7 +105,7 @@ export function LoginForm() {
               passwordRef.current?.focus();
             }}
             aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-            className="absolute inset-y-0 right-1.5 my-auto flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F7F6F2] hover:text-[#111827]"
+            className="absolute inset-y-0 right-1.5 my-auto flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F6F7F0] hover:text-[#0C0F0A]"
           >
             {showPassword ? <IconEyeOff className="h-4 w-4" /> : <IconEye className="h-4 w-4" />}
           </button>
@@ -118,7 +118,7 @@ export function LoginForm() {
       {error && (
         <p
           role="alert"
-          className="rounded-xl border border-[#F2352B]/25 bg-[#F2352B]/5 px-3.5 py-2.5 text-[12px] font-medium text-[#F2352B]"
+          className="rounded-xl border border-[#FF206E]/25 bg-[#FF206E]/5 px-3.5 py-2.5 text-[12px] font-medium text-[#FF206E]"
         >
           {error}
         </p>

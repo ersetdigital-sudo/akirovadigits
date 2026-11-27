@@ -5,9 +5,9 @@ import { PanduanPage } from '../../../views/PanduanPage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Panduan Pembayaran QRIS | Fortiva Shop',
+  title: 'Panduan Pembayaran QRIS | Akirovadigits',
   description:
-    'Panduan lengkap melakukan pembayaran produk digital Fortiva Shop menggunakan QRIS.',
+    'Panduan lengkap melakukan pembayaran produk digital Akirovadigits menggunakan QRIS.',
 };
 
 export default function Page() {

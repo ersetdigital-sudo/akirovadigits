@@ -157,8 +157,8 @@ export function CategoriesClient({
             onClick={() => setTab(item)}
             className={`rounded-full px-4 py-1.5 text-[12px] font-semibold capitalize transition ${
               tab === item
-                ? 'bg-[#111827] text-white'
-                : 'border border-[#E5E3DC] bg-white text-[#374151] hover:border-[#111827]/25'
+                ? 'bg-[#0C0F0A] text-white'
+                : 'border border-[#E3E6D8] bg-white text-[#374151] hover:border-[#0C0F0A]/25'
             }`}
           >
             {item}
@@ -187,7 +187,7 @@ export function CategoriesClient({
                 name: '',
                 code: '',
                 shortName: '',
-                bgColor: '#111827',
+                bgColor: '#0C0F0A',
                 textColor: '#FFFFFF',
                 logoUrl: '',
                 sortOrder: '0',
@@ -206,7 +206,7 @@ export function CategoriesClient({
           className={`mb-4 rounded-xl border px-3.5 py-2.5 text-[12px] font-medium ${
             message.tone === 'ok'
               ? 'border-[#16803C]/25 bg-[#16803C]/5 text-[#16803C]'
-              : 'border-[#F2352B]/25 bg-[#F2352B]/5 text-[#F2352B]'
+              : 'border-[#FF206E]/25 bg-[#FF206E]/5 text-[#FF206E]'
           }`}
         >
           {message.text}
@@ -217,10 +217,10 @@ export function CategoriesClient({
         initialCategories.length === 0 ? (
           <EmptyState icon={<IconFolder className="h-5 w-5" />} title="Belum ada kategori" />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-sm">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#EFEDE7] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
+                <tr className="border-b border-[#ECEFE2] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
                   <th className="px-5 py-3 font-bold">Kategori</th>
                   <th className="px-5 py-3 font-bold">Slug</th>
                   <th className="px-5 py-3 font-bold">Label Input</th>
@@ -231,9 +231,9 @@ export function CategoriesClient({
               </thead>
               <tbody>
                 {initialCategories.map((category) => (
-                  <tr key={category.id} className="border-b border-[#F5F4F0] last:border-0 hover:bg-[#F7F6F2]">
+                  <tr key={category.id} className="border-b border-[#F4F5EE] last:border-0 hover:bg-[#F6F7F0]">
                     <td className="px-5 py-3">
-                      <p className="text-[12px] font-semibold text-[#111827]">{category.label}</p>
+                      <p className="text-[12px] font-semibold text-[#0C0F0A]">{category.label}</p>
                       <p className="text-[11px] text-[#6B7280]">{category.name}</p>
                     </td>
                     <td className="px-5 py-3 font-mono text-[11px] text-[#374151]">{category.slug}</td>
@@ -293,10 +293,10 @@ export function CategoriesClient({
       ) : initialProviders.length === 0 ? (
         <EmptyState icon={<IconBroadcast className="h-5 w-5" />} title="Belum ada provider" />
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-sm">
           <table className="w-full min-w-[820px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#EFEDE7] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
+              <tr className="border-b border-[#ECEFE2] text-[10px] uppercase tracking-[0.06em] text-[#6B7280]">
                 <th className="px-5 py-3 font-bold">Provider</th>
                 <th className="px-5 py-3 font-bold">Kategori</th>
                 <th className="px-5 py-3 font-bold">Kode</th>
@@ -307,9 +307,9 @@ export function CategoriesClient({
             </thead>
             <tbody>
               {initialProviders.map((provider) => (
-                <tr key={provider.id} className="border-b border-[#F5F4F0] last:border-0 hover:bg-[#F7F6F2]">
+                <tr key={provider.id} className="border-b border-[#F4F5EE] last:border-0 hover:bg-[#F6F7F0]">
                   <td className="px-5 py-3">
-                    <p className="text-[12px] font-semibold text-[#111827]">{provider.name}</p>
+                    <p className="text-[12px] font-semibold text-[#0C0F0A]">{provider.name}</p>
                     <p className="text-[11px] text-[#6B7280]">{provider.short_name}</p>
                   </td>
                   <td className="px-5 py-3 text-[12px] text-[#374151]">
@@ -380,15 +380,15 @@ export function CategoriesClient({
       {/* ---------------- Modal Kategori ---------------- */}
       {categoryForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
-          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-xl">
-            <header className="flex items-start justify-between gap-3 border-b border-[#EFEDE7] px-5 py-4">
-              <h2 className="text-[15px] font-bold text-[#111827]">
+          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-xl">
+            <header className="flex items-start justify-between gap-3 border-b border-[#ECEFE2] px-5 py-4">
+              <h2 className="text-[15px] font-bold text-[#0C0F0A]">
                 {categoryForm.originalSlug ? 'Ubah Kategori' : 'Tambah Kategori'}
               </h2>
               <button
                 type="button"
                 onClick={() => setCategoryForm(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F7F6F2] hover:text-[#111827]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F6F7F0] hover:text-[#0C0F0A]"
                 aria-label="Tutup"
               >
                 <IconClose className="h-4 w-4" />
@@ -505,9 +505,9 @@ export function CategoriesClient({
                   onChange={(event) =>
                     setCategoryForm({ ...categoryForm, isActive: event.target.checked })
                   }
-                  className="h-4 w-4 rounded border-[#E5E3DC] accent-[#F2352B]"
+                  className="h-4 w-4 rounded border-[#E3E6D8] accent-[#FF206E]"
                 />
-                <span className="text-[13px] font-semibold text-[#111827]">Tampilkan di toko</span>
+                <span className="text-[13px] font-semibold text-[#0C0F0A]">Tampilkan di toko</span>
               </label>
 
               <div className="sm:col-span-2">
@@ -517,13 +517,13 @@ export function CategoriesClient({
                   onChange={(url) =>
                     setCategoryForm((prev) => (prev ? { ...prev, imageUrl: url } : prev))
                   }
-                  folder="fortiva/kategori"
+                  folder="akirova/kategori"
                   aspect="square"
                 />
               </div>
             </div>
 
-            <footer className="flex justify-end gap-2 border-t border-[#EFEDE7] px-5 py-4">
+            <footer className="flex justify-end gap-2 border-t border-[#ECEFE2] px-5 py-4">
               <button type="button" onClick={() => setCategoryForm(null)} className={btnSecondary}>
                 Batal
               </button>
@@ -538,15 +538,15 @@ export function CategoriesClient({
       {/* ---------------- Modal Provider ---------------- */}
       {providerForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
-          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E5E3DC] bg-white shadow-xl">
-            <header className="flex items-start justify-between gap-3 border-b border-[#EFEDE7] px-5 py-4">
-              <h2 className="text-[15px] font-bold text-[#111827]">
+          <div className="max-h-full w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#E3E6D8] bg-white shadow-xl">
+            <header className="flex items-start justify-between gap-3 border-b border-[#ECEFE2] px-5 py-4">
+              <h2 className="text-[15px] font-bold text-[#0C0F0A]">
                 {providerForm.id ? 'Ubah Provider' : 'Tambah Provider'}
               </h2>
               <button
                 type="button"
                 onClick={() => setProviderForm(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F7F6F2] hover:text-[#111827]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F6F7F0] hover:text-[#0C0F0A]"
                 aria-label="Tutup"
               >
                 <IconClose className="h-4 w-4" />
@@ -629,7 +629,7 @@ export function CategoriesClient({
                     onChange={(event) =>
                       setProviderForm({ ...providerForm, bgColor: event.target.value })
                     }
-                    className="h-10 w-12 cursor-pointer rounded-lg border border-[#E5E3DC] bg-white p-1"
+                    className="h-10 w-12 cursor-pointer rounded-lg border border-[#E3E6D8] bg-white p-1"
                   />
                   <input
                     value={providerForm.bgColor}
@@ -653,7 +653,7 @@ export function CategoriesClient({
                     onChange={(event) =>
                       setProviderForm({ ...providerForm, textColor: event.target.value })
                     }
-                    className="h-10 w-12 cursor-pointer rounded-lg border border-[#E5E3DC] bg-white p-1"
+                    className="h-10 w-12 cursor-pointer rounded-lg border border-[#E3E6D8] bg-white p-1"
                   />
                   <input
                     value={providerForm.textColor}
@@ -687,9 +687,9 @@ export function CategoriesClient({
                   onChange={(event) =>
                     setProviderForm({ ...providerForm, isActive: event.target.checked })
                   }
-                  className="h-4 w-4 rounded border-[#E5E3DC] accent-[#F2352B]"
+                  className="h-4 w-4 rounded border-[#E3E6D8] accent-[#FF206E]"
                 />
-                <span className="text-[13px] font-semibold text-[#111827]">Tampilkan di toko</span>
+                <span className="text-[13px] font-semibold text-[#0C0F0A]">Tampilkan di toko</span>
               </label>
 
               <div className="sm:col-span-2">
@@ -699,13 +699,13 @@ export function CategoriesClient({
                   onChange={(url) =>
                     setProviderForm((prev) => (prev ? { ...prev, logoUrl: url } : prev))
                   }
-                  folder="fortiva/provider"
+                  folder="akirova/provider"
                   aspect="square"
                 />
               </div>
             </div>
 
-            <footer className="flex justify-end gap-2 border-t border-[#EFEDE7] px-5 py-4">
+            <footer className="flex justify-end gap-2 border-t border-[#ECEFE2] px-5 py-4">
               <button type="button" onClick={() => setProviderForm(null)} className={btnSecondary}>
                 Batal
               </button>

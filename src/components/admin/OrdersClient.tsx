@@ -165,9 +165,9 @@ function nextAction(status: OrderStatus):
   switch (status) {
     case 'PENDING_PAYMENT':
     case 'WAITING_VERIFICATION':
-      return { label: 'Verifikasi Pembayaran', run: verifyPayment, tone: 'bg-[#245BE8] hover:bg-[#1D49BB] text-white' };
+      return { label: 'Verifikasi Pembayaran', run: verifyPayment, tone: 'bg-[#E0115E] hover:bg-[#C20D50] text-white' };
     case 'VERIFIED':
-      return { label: 'Proses Pesanan', run: processOrder, tone: 'bg-[#111827] hover:bg-[#374151] text-white' };
+      return { label: 'Proses Pesanan', run: processOrder, tone: 'bg-[#0C0F0A] hover:bg-[#374151] text-white' };
     case 'PROCESSING':
       return { label: 'Tandai Selesai', run: completeOrder, tone: 'bg-[#16803C] hover:bg-emerald-700 text-white' };
     default:
@@ -306,7 +306,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
   return (
     <>
       {/* ---------- Queue tabs ---------- */}
-      <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#E5E3DC] bg-white p-1.5 sm:grid-cols-4">
+      <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#E3E6D8] bg-white p-1.5 sm:grid-cols-4">
         {QUEUES.map((item) => {
           const active = queue === item.key;
           return (
@@ -316,8 +316,8 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
               onClick={() => setQueue(item.key)}
               className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-[12px] font-semibold transition ${
                 active
-                  ? 'bg-[#111827] text-white'
-                  : 'text-[#374151] hover:bg-[#F7F6F2]'
+                  ? 'bg-[#0C0F0A] text-white'
+                  : 'text-[#374151] hover:bg-[#F6F7F0]'
               }`}
             >
               {item.label}
@@ -334,7 +334,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
       </div>
 
       {/* ---------- Toolbar ---------- */}
-      <div className="mb-4 rounded-2xl border border-[#E5E3DC] bg-white p-3">
+      <div className="mb-4 rounded-2xl border border-[#E3E6D8] bg-white p-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
@@ -379,7 +379,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
             type="button"
             onClick={() => setShowFilters((prev) => !prev)}
             aria-expanded={showFilters}
-            className={`${btnSecondary} shrink-0 ${showFilters ? 'border-[#111827]/30 bg-[#F7F6F2]' : ''}`}
+            className={`${btnSecondary} shrink-0 ${showFilters ? 'border-[#0C0F0A]/30 bg-[#F6F7F0]' : ''}`}
           >
             <IconFilter className="h-4 w-4" />
             Filter
@@ -389,7 +389,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
             <button
               type="button"
               onClick={resetFilters}
-              className={`${btnSecondary} shrink-0 text-[#F2352B]`}
+              className={`${btnSecondary} shrink-0 text-[#FF206E]`}
             >
               <IconRefresh className="h-4 w-4" />
               Reset
@@ -398,7 +398,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
         </div>
 
         {showFilters && (
-          <div className="mt-3 flex flex-col gap-2 border-t border-[#EFEDE7] pt-3 sm:flex-row sm:items-center">
+          <div className="mt-3 flex flex-col gap-2 border-t border-[#ECEFE2] pt-3 sm:flex-row sm:items-center">
             <select
               value={category}
               onChange={(event) => setCategory(event.target.value)}
@@ -440,7 +440,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
           className={`mb-3 flex items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-[12px] font-medium ${
             notice.tone === 'ok'
               ? 'border-[#16803C]/25 bg-[#16803C]/5 text-[#16803C]'
-              : 'border-[#F2352B]/25 bg-[#F2352B]/5 text-[#F2352B]'
+              : 'border-[#FF206E]/25 bg-[#FF206E]/5 text-[#FF206E]'
           }`}
         >
           <span>{notice.text}</span>
@@ -467,12 +467,12 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E5E3DC] bg-white">
+        <div className="overflow-hidden rounded-2xl border border-[#E3E6D8] bg-white">
           {/* Desktop: tabel padat */}
           <div className="hidden lg:block">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#EFEDE7] bg-[#FBFAF7] text-[10px] font-bold uppercase tracking-[0.06em] text-[#6B7280]">
+                <tr className="border-b border-[#ECEFE2] bg-[#FAFBF5] text-[10px] font-bold uppercase tracking-[0.06em] text-[#6B7280]">
                   <th className="px-5 py-3">Invoice</th>
                   <th className="px-5 py-3">Layanan</th>
                   <th className="px-5 py-3">Tujuan</th>
@@ -485,10 +485,10 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                 {paged.map((order) => (
                   <tr
                     key={order.id}
-                    className="border-b border-[#F5F4F0] transition-colors last:border-0 hover:bg-[#FBFAF7]"
+                    className="border-b border-[#F4F5EE] transition-colors last:border-0 hover:bg-[#FAFBF5]"
                   >
                     <td className="px-5 py-4">
-                      <p className="font-mono text-[13px] font-bold tracking-tight text-[#111827]">
+                      <p className="font-mono text-[13px] font-bold tracking-tight text-[#0C0F0A]">
                         {order.invoice_number}
                       </p>
                       <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
@@ -496,7 +496,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                       </p>
                     </td>
                     <td className="px-5 py-4">
-                      <p className="text-[13px] font-semibold text-[#111827]">
+                      <p className="text-[13px] font-semibold text-[#0C0F0A]">
                         {order.provider_name || '—'}
                       </p>
                       <p className="mt-0.5 text-[11px] text-[#6B7280]">
@@ -506,7 +506,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                     <td className="px-5 py-4 font-mono text-[12px] text-[#374151]">
                       {order.destination}
                     </td>
-                    <td className="num-tabular px-5 py-4 text-right text-[13px] font-semibold text-[#111827]">
+                    <td className="num-tabular px-5 py-4 text-right text-[13px] font-semibold text-[#0C0F0A]">
                       {formatRupiah(order.total_price)}
                     </td>
                     <td className="px-5 py-4">
@@ -517,7 +517,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                         <button
                           type="button"
                           onClick={() => setEditingId(order.id)}
-                          className="rounded-lg border border-[#E5E3DC] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#111827] transition hover:border-[#111827]/25 hover:bg-[#F7F6F2]"
+                          className="rounded-lg border border-[#E3E6D8] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#0C0F0A] transition hover:border-[#0C0F0A]/25 hover:bg-[#F6F7F0]"
                         >
                           Detail
                         </button>
@@ -554,12 +554,12 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
           </div>
 
           {/* Mobile / tablet: baris daftar ringkas */}
-          <ul className="divide-y divide-[#F5F4F0] lg:hidden">
+          <ul className="divide-y divide-[#F4F5EE] lg:hidden">
             {paged.map((order) => (
               <li key={order.id} className="px-4 py-3.5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-mono text-[13px] font-bold text-[#111827]">
+                    <p className="font-mono text-[13px] font-bold text-[#0C0F0A]">
                       {order.invoice_number}
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
@@ -571,7 +571,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
 
                 <div className="mt-2.5 flex items-end justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold text-[#111827]">
+                    <p className="truncate text-[13px] font-semibold text-[#0C0F0A]">
                       {order.provider_name || '—'}
                     </p>
                     <p className="truncate text-[11px] text-[#6B7280]">
@@ -580,13 +580,13 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                     <p className="mt-1 font-mono text-[11px] text-[#374151]">{order.destination}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="num-tabular text-[13px] font-bold text-[#111827]">
+                    <p className="num-tabular text-[13px] font-bold text-[#0C0F0A]">
                       {formatRupiah(order.total_price)}
                     </p>
                     <button
                       type="button"
                       onClick={() => setEditingId(order.id)}
-                      className="mt-2 h-9 rounded-lg border border-[#E5E3DC] bg-white px-3 text-[11px] font-semibold text-[#111827]"
+                      className="mt-2 h-9 rounded-lg border border-[#E3E6D8] bg-white px-3 text-[11px] font-semibold text-[#0C0F0A]"
                     >
                       Detail
                     </button>
@@ -597,7 +597,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
           </ul>
 
           {/* ---------- Footer tabel + pagination ---------- */}
-          <div className="flex flex-col items-center justify-between gap-3 border-t border-[#EFEDE7] px-5 py-3 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-[#ECEFE2] px-5 py-3 sm:flex-row">
             <p className="num-tabular text-[11px] text-[#6B7280]">
               Menampilkan {formatNumber(firstRow)}–{formatNumber(lastRow)} dari{' '}
               {formatNumber(filtered.length)} pesanan
@@ -609,7 +609,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                 onClick={() => setPage(Math.max(1, safePage - 1))}
                 disabled={safePage <= 1}
                 aria-label="Halaman sebelumnya"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E3DC] bg-white text-[#374151] transition hover:bg-[#F7F6F2] disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E3E6D8] bg-white text-[#374151] transition hover:bg-[#F6F7F0] disabled:opacity-40"
               >
                 <IconChevronLeft className="h-4 w-4" />
               </button>
@@ -630,8 +630,8 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                     aria-current={item === safePage ? 'page' : undefined}
                     className={`num-tabular flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-[12px] font-semibold transition ${
                       item === safePage
-                        ? 'bg-[#111827] text-white'
-                        : 'border border-[#E5E3DC] bg-white text-[#374151] hover:bg-[#F7F6F2]'
+                        ? 'bg-[#0C0F0A] text-white'
+                        : 'border border-[#E3E6D8] bg-white text-[#374151] hover:bg-[#F6F7F0]'
                     }`}
                   >
                     {item}
@@ -644,7 +644,7 @@ export function OrdersClient({ initialOrders }: { initialOrders: OrderRow[] }) {
                 onClick={() => setPage(Math.min(totalPages, safePage + 1))}
                 disabled={safePage >= totalPages}
                 aria-label="Halaman berikutnya"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E3DC] bg-white text-[#374151] transition hover:bg-[#F7F6F2] disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E3E6D8] bg-white text-[#374151] transition hover:bg-[#F6F7F0] disabled:opacity-40"
               >
                 <IconChevronRight className="h-4 w-4" />
               </button>
@@ -697,8 +697,8 @@ function RowMenu({
         aria-expanded={open}
         className={`flex h-8 w-8 items-center justify-center rounded-lg border transition ${
           open
-            ? 'border-[#111827]/25 bg-[#F7F6F2] text-[#111827]'
-            : 'border-transparent text-[#6B7280] hover:bg-[#F7F6F2] hover:text-[#111827]'
+            ? 'border-[#0C0F0A]/25 bg-[#F6F7F0] text-[#0C0F0A]'
+            : 'border-transparent text-[#6B7280] hover:bg-[#F6F7F0] hover:text-[#0C0F0A]'
         }`}
       >
         <IconMoreVertical className="h-4 w-4" />
@@ -712,7 +712,7 @@ function RowMenu({
             onClick={onClose}
             className="fixed inset-0 z-20 cursor-default"
           />
-          <div className="absolute right-0 top-9 z-30 w-52 overflow-hidden rounded-xl border border-[#E5E3DC] bg-white py-1 shadow-lg">
+          <div className="absolute right-0 top-9 z-30 w-52 overflow-hidden rounded-xl border border-[#E3E6D8] bg-white py-1 shadow-lg">
             <MenuItem onClick={onDetail}>
               <IconReceipt className="h-4 w-4" />
               Buka Detail
@@ -725,7 +725,7 @@ function RowMenu({
               <IconCopy className="h-4 w-4" />
               Salin Nomor Tujuan
             </MenuItem>
-            <div className="my-1 border-t border-[#EFEDE7]" />
+            <div className="my-1 border-t border-[#ECEFE2]" />
             <MenuItem onClick={onDelete} disabled={isPending} danger>
               <IconTrash className="h-4 w-4" />
               Hapus Pesanan
@@ -754,7 +754,7 @@ function MenuItem({
       onClick={onClick}
       disabled={disabled}
       className={`flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-[12px] font-medium transition disabled:opacity-50 ${
-        danger ? 'text-[#F2352B] hover:bg-[#F2352B]/8' : 'text-[#374151] hover:bg-[#F7F6F2]'
+        danger ? 'text-[#FF206E] hover:bg-[#FF206E]/8' : 'text-[#374151] hover:bg-[#F6F7F0]'
       }`}
     >
       {children}
@@ -824,22 +824,22 @@ function OrderDetailDrawer({
         type="button"
         aria-label="Tutup detail"
         onClick={onClose}
-        className="absolute inset-0 bg-[#111827]/50 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#0C0F0A]/50 backdrop-blur-[2px]"
       />
 
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={`Detail pesanan ${order.invoice_number}`}
-        className="relative flex h-full w-full max-w-full flex-col bg-[#F7F6F2] shadow-2xl sm:max-w-[560px]"
+        className="relative flex h-full w-full max-w-full flex-col bg-[#F6F7F0] shadow-2xl sm:max-w-[560px]"
       >
         {/* Header */}
-        <header className="flex items-start justify-between gap-3 border-b border-[#E5E3DC] bg-white px-5 py-4">
+        <header className="flex items-start justify-between gap-3 border-b border-[#E3E6D8] bg-white px-5 py-4">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#6B7280]">
               Detail Pesanan
             </p>
-            <h2 className="mt-0.5 truncate font-mono text-[16px] font-bold text-[#111827]">
+            <h2 className="mt-0.5 truncate font-mono text-[16px] font-bold text-[#0C0F0A]">
               {order.invoice_number}
             </h2>
             <p className="mt-0.5 text-[11px] text-[#9CA3AF]">
@@ -850,7 +850,7 @@ function OrderDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F7F6F2] hover:text-[#111827]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#6B7280] transition hover:bg-[#F6F7F0] hover:text-[#0C0F0A]"
           >
             <IconClose className="h-4 w-4" />
           </button>
@@ -862,7 +862,7 @@ function OrderDetailDrawer({
               className={`mb-4 rounded-xl border px-3.5 py-2.5 text-[12px] font-medium ${
                 drawerNotice.tone === 'ok'
                   ? 'border-[#16803C]/25 bg-[#16803C]/5 text-[#16803C]'
-                  : 'border-[#F2352B]/25 bg-[#F2352B]/5 text-[#F2352B]'
+                  : 'border-[#FF206E]/25 bg-[#FF206E]/5 text-[#FF206E]'
               }`}
             >
               {drawerNotice.text}
@@ -870,9 +870,9 @@ function OrderDetailDrawer({
           )}
 
           {/* Status + aksi relevan */}
-          <section className="rounded-2xl border border-[#E5E3DC] bg-white p-5">
+          <section className="rounded-2xl border border-[#E3E6D8] bg-white p-5">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[13px] font-bold text-[#111827]">Status Transaksi</h3>
+              <h3 className="text-[13px] font-bold text-[#0C0F0A]">Status Transaksi</h3>
               <StatusBadge status={order.status} />
             </div>
 
@@ -905,7 +905,7 @@ function OrderDetailDrawer({
             </div>
 
             {(action || canReject) && (
-              <div className="mt-4 border-t border-[#EFEDE7] pt-4">
+              <div className="mt-4 border-t border-[#ECEFE2] pt-4">
                 <p className="mb-2 text-[11px] font-semibold text-[#6B7280]">
                   Tindakan sesuai alur status
                 </p>
@@ -935,7 +935,7 @@ function OrderDetailDrawer({
                           return;
                         runInDrawer(() => rejectPayment(order.id), 'Laporan pembayaran ditolak.');
                       }}
-                      className="rounded-xl border border-[#F2352B]/25 bg-white px-4 py-2.5 text-[12px] font-semibold text-[#F2352B] transition hover:bg-[#F2352B] hover:text-white disabled:opacity-60"
+                      className="rounded-xl border border-[#FF206E]/25 bg-white px-4 py-2.5 text-[12px] font-semibold text-[#FF206E] transition hover:bg-[#FF206E] hover:text-white disabled:opacity-60"
                     >
                       Tolak Pembayaran
                     </button>
@@ -946,8 +946,8 @@ function OrderDetailDrawer({
           </section>
 
           {/* Timeline */}
-          <section className="mt-4 rounded-2xl border border-[#E5E3DC] bg-white p-5">
-            <h3 className="mb-4 text-[13px] font-bold text-[#111827]">Timeline Transaksi</h3>
+          <section className="mt-4 rounded-2xl border border-[#E3E6D8] bg-white p-5">
+            <h3 className="mb-4 text-[13px] font-bold text-[#0C0F0A]">Timeline Transaksi</h3>
             <ol>
               {TIMELINE_STEPS.map((step, index) => {
                 const done = index < current;
@@ -962,9 +962,9 @@ function OrderDetailDrawer({
                           done
                             ? 'bg-[#16803C] text-white'
                             : bad
-                              ? 'bg-[#F2352B] text-white'
+                              ? 'bg-[#FF206E] text-white'
                               : active
-                                ? 'bg-white ring-2 ring-[#245BE8]'
+                                ? 'bg-white ring-2 ring-[#E0115E]'
                                 : 'bg-[#F3F4F6] text-[#9CA3AF]'
                         }`}
                       >
@@ -977,7 +977,7 @@ function OrderDetailDrawer({
                       {!isLast && (
                         <span
                           className={`my-1 w-0.5 flex-1 rounded-full ${
-                            done ? 'bg-[#16803C]/30' : 'bg-[#E5E3DC]'
+                            done ? 'bg-[#16803C]/30' : 'bg-[#E3E6D8]'
                           }`}
                         />
                       )}
@@ -985,7 +985,7 @@ function OrderDetailDrawer({
                     <div className={isLast ? 'pb-0' : 'pb-4'}>
                       <p
                         className={`text-[12px] font-bold ${
-                          done ? 'text-[#16803C]' : bad ? 'text-[#F2352B]' : 'text-[#111827]'
+                          done ? 'text-[#16803C]' : bad ? 'text-[#FF206E]' : 'text-[#0C0F0A]'
                         }`}
                       >
                         {step.title}
@@ -999,8 +999,8 @@ function OrderDetailDrawer({
           </section>
 
           {/* Rincian */}
-          <section className="mt-4 rounded-2xl border border-[#E5E3DC] bg-white p-5">
-            <h3 className="mb-1 text-[13px] font-bold text-[#111827]">Rincian Transaksi</h3>
+          <section className="mt-4 rounded-2xl border border-[#E3E6D8] bg-white p-5">
+            <h3 className="mb-1 text-[13px] font-bold text-[#0C0F0A]">Rincian Transaksi</h3>
             <dl>
               <DetailLine label="Invoice" value={order.invoice_number} mono />
               <DetailLine
@@ -1023,8 +1023,8 @@ function OrderDetailDrawer({
           </section>
 
           {/* Hasil produk & catatan */}
-          <section className="mt-4 rounded-2xl border border-[#E5E3DC] bg-white p-5">
-            <h3 className="text-[13px] font-bold text-[#111827]">Hasil Produk &amp; Catatan</h3>
+          <section className="mt-4 rounded-2xl border border-[#E3E6D8] bg-white p-5">
+            <h3 className="text-[13px] font-bold text-[#0C0F0A]">Hasil Produk &amp; Catatan</h3>
             <p className="mt-1 text-[11px] text-[#6B7280]">
               Serial number dan token hanya terlihat pembeli setelah pembayaran terverifikasi.
             </p>
@@ -1091,8 +1091,8 @@ function OrderDetailDrawer({
           </section>
 
           {/* Hapus */}
-          <section className="mt-4 rounded-2xl border border-[#F2352B]/20 bg-white p-5">
-            <h3 className="text-[13px] font-bold text-[#111827]">Hapus Pesanan</h3>
+          <section className="mt-4 rounded-2xl border border-[#FF206E]/20 bg-white p-5">
+            <h3 className="text-[13px] font-bold text-[#0C0F0A]">Hapus Pesanan</h3>
             <p className="mt-1 text-[11px] text-[#6B7280]">
               Pesanan dihapus permanen dan tidak bisa dikembalikan.
             </p>
@@ -1105,7 +1105,7 @@ function OrderDetailDrawer({
                   onClose()
                 );
               }}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#F2352B]/25 bg-white px-4 py-2.5 text-[12px] font-semibold text-[#F2352B] transition hover:bg-[#F2352B] hover:text-white disabled:opacity-60"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#FF206E]/25 bg-white px-4 py-2.5 text-[12px] font-semibold text-[#FF206E] transition hover:bg-[#FF206E] hover:text-white disabled:opacity-60"
             >
               <IconTrash className="h-4 w-4" />
               Hapus Pesanan
@@ -1129,10 +1129,10 @@ function DetailLine({
   strong?: boolean;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-[#F5F4F0] py-2.5 last:border-0">
+    <div className="flex items-start justify-between gap-4 border-b border-[#F4F5EE] py-2.5 last:border-0">
       <dt className="shrink-0 text-[12px] text-[#6B7280]">{label}</dt>
       <dd
-        className={`text-right text-[12px] text-[#111827] ${mono ? 'num-tabular font-mono' : ''} ${
+        className={`text-right text-[12px] text-[#0C0F0A] ${mono ? 'num-tabular font-mono' : ''} ${
           strong ? 'text-[14px] font-bold' : 'font-semibold'
         }`}
       >

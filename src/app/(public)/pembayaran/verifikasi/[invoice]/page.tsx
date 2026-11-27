@@ -16,9 +16,9 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Status Pembayaran | Fortiva Shop',
+  title: 'Status Pembayaran | Akirovadigits',
   description:
-    'Pantau status verifikasi pembayaran transaksi Fortiva Shop menggunakan nomor invoice.',
+    'Pantau status verifikasi pembayaran transaksi Akirovadigits menggunakan nomor invoice.',
   robots: { index: false, follow: false },
 };
 

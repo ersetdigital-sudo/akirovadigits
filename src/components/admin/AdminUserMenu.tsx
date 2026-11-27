@@ -23,19 +23,19 @@ export function AdminUserMenu({ email, fullName }: { email: string; fullName?: s
   return (
     <div className="flex items-center gap-3">
       <div className="hidden text-right sm:block">
-        <p className="text-[12px] font-semibold leading-tight text-[#111827]">
+        <p className="text-[12px] font-semibold leading-tight text-[#0C0F0A]">
           {fullName || 'Administrator'}
         </p>
         <p className="text-[11px] leading-tight text-[#6B7280]">{email}</p>
       </div>
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111827] text-[13px] font-bold text-white">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0C0F0A] text-[13px] font-bold text-white">
         {initial}
       </span>
       <button
         type="button"
         onClick={handleSignOut}
         disabled={isSigningOut}
-        className="rounded-xl border border-[#E5E3DC] bg-white px-3 py-2 text-[12px] font-semibold text-[#111827] transition hover:border-[#F2352B]/40 hover:text-[#F2352B] disabled:opacity-60"
+        className="rounded-xl border border-[#E3E6D8] bg-white px-3 py-2 text-[12px] font-semibold text-[#0C0F0A] transition hover:border-[#FF206E]/40 hover:text-[#FF206E] disabled:opacity-60"
       >
         {isSigningOut ? 'Keluar…' : 'Keluar'}
       </button>

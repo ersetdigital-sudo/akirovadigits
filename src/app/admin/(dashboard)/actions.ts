@@ -163,7 +163,7 @@ export async function saveProvider(input: ProviderInput): Promise<ActionResult> 
       name: input.name.trim(),
       code,
       short_name: input.shortName.trim() || input.name.trim().slice(0, 2),
-      bg_color: input.bgColor || '#111827',
+      bg_color: input.bgColor || '#0C0F0A',
       text_color: input.textColor || '#FFFFFF',
       logo_url: input.logoUrl || null,
       sort_order: Number(input.sortOrder) || 0,
