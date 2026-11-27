@@ -5,9 +5,84 @@ import { cldUrl } from '@/lib/cloudinary-url';
 import { IconCheck, IconImage } from './icons';
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-const ACCEPT_ATTR = 'image/jpeg,image/png,image/webp';
+/**
+ * `image/*` (bukan daftar MIME): di banyak HP daftar spesifik membuat foto galeri
+ * abu-abu / tidak bisa dipilih (HEIC, jpeg tanpa tipe, dsb.). Foto yang bukan
+ * JPG/PNG/WEBP atau terlalu besar dikonversi di browser oleh prepareImage().
+ */
+const ACCEPT_ATTR = 'image/*';
 /** Sama dengan batas bucket Supabase Storage (2MB). */
 const DEFAULT_MAX_BYTES = 2 * 1024 * 1024;
+
+/** Ukuran sisi terpanjang yang dicoba berurutan saat gambar harus dikecilkan. */
+const RESIZE_STEPS = [2000, 1600, 1200, 900];
+const QUALITY_STEPS = [0.9, 0.8, 0.7, 0.6];
+
+async function decodeImage(file: File): Promise<{ source: CanvasImageSource; width: number; height: number; release: () => void }> {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return { source: bitmap, width: bitmap.width, height: bitmap.height, release: () => bitmap.close() };
+    } catch {
+      // jatuh ke <img> di bawah
+    }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('decode'));
+      el.src = url;
+    });
+    return { source: img, width: img.naturalWidth, height: img.naturalHeight, release: () => undefined };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/**
+ * Menyiapkan file dari HP: JPG/PNG/WEBP yang sudah muat dikirim apa adanya (QRIS tetap tajam),
+ * selain itu (foto besar, HEIC, tipe kosong) di-render ulang ke JPEG sampai muat batas ukuran.
+ */
+async function prepareImage(file: File, maxBytes: number): Promise<File> {
+  if (ACCEPTED_TYPES.includes(file.type) && file.size <= maxBytes) return file;
+  if (file.type && !file.type.startsWith('image/')) throw new Error('File harus berupa gambar.');
+
+  let decoded;
+  try {
+    decoded = await decodeImage(file);
+  } catch {
+    throw new Error('Format foto ini belum bisa dibaca browser. Pilih foto JPG/PNG, atau screenshot QRIS-nya.');
+  }
+
+  try {
+    const longest = Math.max(decoded.width, decoded.height) || 1;
+    for (const maxSide of RESIZE_STEPS) {
+      const scale = Math.min(1, maxSide / longest);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(decoded.width * scale));
+      canvas.height = Math.max(1, Math.round(decoded.height * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Browser tidak bisa memproses gambar.');
+      // Latar putih supaya PNG transparan tidak jadi hitam di JPEG.
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(decoded.source, 0, 0, canvas.width, canvas.height);
+
+      for (const quality of QUALITY_STEPS) {
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (blob && blob.size <= maxBytes) {
+          const base = (file.name || 'foto').replace(/\.[^.]+$/, '');
+          return new File([blob], `${base}.jpg`, { type: 'image/jpeg' });
+        }
+      }
+    }
+  } finally {
+    decoded.release();
+  }
+  throw new Error('Foto terlalu besar dan tidak bisa dikecilkan. Coba foto lain atau screenshot.');
+}
 
 interface ImageUploaderProps {
   /** URL gambar saat ini. */
@@ -47,7 +122,7 @@ export function ImageUploader({
   maxBytes = DEFAULT_MAX_BYTES,
   aspect = 'wide',
 }: ImageUploaderProps) {
-  const resolvedHint = hint ?? `JPG, PNG, atau WEBP · maksimal ${humanSize(maxBytes)}`;
+  const resolvedHint = hint ?? `Foto dari galeri/kamera · otomatis dikecilkan jika lebih dari ${humanSize(maxBytes)}`;
   const inputRef = useRef<HTMLInputElement>(null);
   const xhrRef = useRef<XMLHttpRequest | null>(null);
 
@@ -60,23 +135,25 @@ export function ImageUploader({
   const previewSrc = localPreview ?? cldUrl(value, { w: 800, crop: 'fit' });
   const boxClass = aspect === 'square' ? 'h-40 w-40' : 'h-40 w-full max-w-sm';
 
-  const upload = async (file: File) => {
+  const upload = async (picked: File) => {
     setError(null);
+    setIsUploading(true);
+    setProgress(0);
 
-    if (!ACCEPTED_TYPES.includes(file.type)) {
-      setError('Format harus JPG, PNG, atau WEBP.');
-      return;
-    }
-    if (file.size > maxBytes) {
-      setError(`Ukuran maksimal ${humanSize(maxBytes)} (file ini ${humanSize(file.size)}).`);
+    // Foto HP yang besar / bukan JPG-PNG-WEBP dikecilkan dulu di browser.
+    let file: File;
+    try {
+      file = await prepareImage(picked, maxBytes);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Foto tidak bisa diproses.');
+      setIsUploading(false);
+      if (inputRef.current) inputRef.current.value = '';
       return;
     }
 
     // Preview lokal muncul duluan supaya terasa instan.
     const objectUrl = URL.createObjectURL(file);
     setLocalPreview(objectUrl);
-    setIsUploading(true);
-    setProgress(0);
 
     try {
       const form = new FormData();
@@ -197,9 +274,9 @@ export function ImageUploader({
           >
             <IconImage className="h-7 w-7 text-[#6B7280]" />
             <span className="text-[13px] font-semibold text-[#0C0F0A]">
-              {isUploading ? 'Mengunggah…' : 'Pilih atau tarik gambar ke sini'}
+              {isUploading ? 'Memproses…' : 'Ketuk untuk pilih foto'}
             </span>
-            <span className="text-[11px] text-[#6B7280]">Maksimal {humanSize(maxBytes)}</span>
+            <span className="text-[11px] text-[#6B7280]">Dari galeri atau kamera</span>
           </button>
         )}
 
@@ -213,11 +290,13 @@ export function ImageUploader({
         )}
       </div>
 
+      {/* sr-only (bukan display:none): lebih andal dibuka dari tombol di Safari/Chrome HP */}
       <input
         ref={inputRef}
         type="file"
         accept={ACCEPT_ATTR}
-        className="hidden"
+        className="sr-only"
+        tabIndex={-1}
         onChange={(event) => handleFiles(event.target.files)}
       />
 

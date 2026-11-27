@@ -143,7 +143,7 @@ export function SettingsClient({
                     <ImageUploader
                       key={item.key}
                       label={item.label || 'Gambar QRIS'}
-                      hint="JPG, PNG, atau WEBP · maksimal 2MB"
+                      hint="Foto QRIS dari galeri atau kamera · otomatis dikecilkan"
                       value={values[item.key] ?? ''}
                       onChange={(url) => setValues((prev) => ({ ...prev, [item.key]: url }))}
                       folder="akirova/qris"
